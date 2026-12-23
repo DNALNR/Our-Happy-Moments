@@ -34,6 +34,7 @@
             --badge-him-text: #f0ca86;
             --badge-her-bg: rgba(226, 138, 152, 0.2);
             --badge-her-text: #f5b8c2;
+            --header-bg: rgba(20, 14, 30, 0.72);
         }
 
         /* Theme: Him (051208) - Midnight Velvet, Deep Plum-Navy & Warm Rose-Gold */
@@ -56,6 +57,7 @@
             --badge-him-text: #f3d28f;
             --badge-her-bg: rgba(230, 145, 160, 0.18);
             --badge-her-text: #f6c2cb;
+            --header-bg: rgba(18, 16, 31, 0.75);
         }
 
         /* Theme: Her (040209) - Soft Candlelit Blush, Warm Ivory & Dusty Rose */
@@ -78,6 +80,7 @@
             --badge-him-text: #564270;
             --badge-her-bg: rgba(200, 100, 114, 0.15);
             --badge-her-text: #a34351;
+            --header-bg: rgba(255, 248, 246, 0.78);
         }
 
         * {
@@ -298,7 +301,7 @@
     <div id="mainApp" class="hidden min-h-screen pb-20">
         <!-- Header -->
         <header class="sticky top-0 z-30 border-b border-[var(--card-border)] backdrop-blur-xl"
-                style="background: color-mix(in srgb, var(--card-bg) 80%, transparent);">
+                style="background: var(--header-bg);">
             <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
                 <!-- Brand & Counter -->
                 <div class="flex items-center gap-3">
