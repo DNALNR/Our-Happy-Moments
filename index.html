@@ -102,7 +102,7 @@
             font-family: var(--font-script);
         }
 
-        /* Dedicated dark romantic style for the lock screen so it never turns white */
+        /* Keep lock screen dark and romantic even after unlocking/locking */
         #lockScreen {
             background: radial-gradient(circle at top left, #2a1c36, #140f1f 55%, #09060d) !important;
             color: #fcf6f0 !important;
@@ -899,7 +899,6 @@
                 clearInterval(counterInterval);
                 counterInterval = null;
             }
-            // Reset theme classes so lock screen stays dark and romantic
             document.body.classList.remove('theme-him', 'theme-her');
             updatePinDots();
             document.getElementById('mainApp').classList.add('hidden');
@@ -919,22 +918,32 @@
                 return `${y}-${m}-${d}`;
             }
             const s = String(raw).trim();
-            if (!s) return '';
-            // Already YYYY-MM-DD
+            if (!s || s.toLowerCase() === 'invalid date') return '';
+
             if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-            // ISO string like 2026-12-23T00:00:00.000Z -> take first 10 chars
+
             const isoMatch = s.match(/^(\d{4}-\d{2}-\d{2})T/);
-            if (isoMatch) return isoMatch[1];
-            // Handle slash dates like DD/MM/YYYY or MM/DD/YYYY
-            const slashMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-            if (slashMatch) {
-                const p1 = parseInt(slashMatch[1], 10);
-                const p2 = parseInt(slashMatch[2], 10);
-                const yr = slashMatch[3];
+            if (isoMatch) {
+                const parsedIso = new Date(s);
+                if (!isNaN(parsedIso.getTime())) {
+                    const y = parsedIso.getFullYear();
+                    const m = String(parsedIso.getMonth() + 1).padStart(2, '0');
+                    const d = String(parsedIso.getDate()).padStart(2, '0');
+                    return `${y}-${m}-${d}`;
+                }
+                return isoMatch[1];
+            }
+
+            const partsMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+            if (partsMatch) {
+                const p1 = parseInt(partsMatch[1], 10);
+                const p2 = parseInt(partsMatch[2], 10);
+                const yr = partsMatch[3];
                 const month = p1 > 12 ? p2 : p1;
                 const day = p1 > 12 ? p1 : p2;
                 return `${yr}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
             }
+
             const parsed = new Date(s);
             if (!isNaN(parsed.getTime())) {
                 const y = parsed.getFullYear();
@@ -947,12 +956,29 @@
 
         function formatDate(dateStr) {
             if (!dateStr) return '';
-            const normalized = normalizeDateString(dateStr);
-            const d = /^\d{4}-\d{2}-\d{2}$/.test(normalized)
-                ? new Date(normalized + 'T00:00:00')
-                : new Date(dateStr);
-            if (isNaN(d.getTime())) return String(dateStr);
-            return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            const strVal = String(dateStr).trim();
+            if (!strVal || strVal.toLowerCase() === 'invalid date') return '';
+
+            const normalized = normalizeDateString(strVal);
+            let d = null;
+
+            if (/^\d{4}-\d{2}-\d{2}$/.test(normalized)) {
+                const [yr, mo, dy] = normalized.split('-').map(Number);
+                d = new Date(yr, mo - 1, dy);
+            } else {
+                d = new Date(strVal);
+            }
+
+            if (!d || isNaN(d.getTime())) {
+                return strVal;
+            }
+
+            const formatted = d.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+            return formatted === 'Invalid Date' ? strVal : formatted;
         }
 
         function updateHeaderStats() {
@@ -1080,7 +1106,7 @@
                                     ${escapeHtml(m.tag || 'Random')}
                                 </span>
                             </div>
-                            <span class="text-xs" style="color: var(--text-secondary);">${formatDate(m.date)}</span>
+                            <span class="text-xs" style="color: var(--text-secondary);">${escapeHtml(formatDate(m.date))}</span>
                         </div>
 
                         <h3 class="cursor-pointer text-xl font-bold leading-snug hover:opacity-80" onclick="openLightbox('${m.id}')">
