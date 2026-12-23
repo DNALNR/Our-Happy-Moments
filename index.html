@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Happy Moments</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* Theme Variables */
+        :root {
+            --bg-gradient: radial-gradient(circle at top left, #1c1528, #120d1a 55%, #09060d);
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            --text-primary: #fdf8f5;
+            --text-secondary: #cbb9c4;
+            --accent: #e5b869;
+            --accent-hover: #f0ca86;
+            --accent-soft: rgba(229, 184, 105, 0.15);
+            --accent-text: #140e1a;
+            --input-bg: rgba(255, 255, 255, 0.05);
+            --font-heading: 'Playfair Display', 'Cormorant Garamond', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-body: 'Cormorant Garamond', 'Inter', serif;
+            --badge-him-bg: rgba(229, 184, 105, 0.15);
+            --badge-him-text: #f0ca86;
+            --badge-her-bg: rgba(226, 138, 152, 0.2);
+            --badge-her-text: #f5b8c2;
+        }
+
+        /* Theme: Him (051208) - Midnight Velvet, Deep Plum-Navy & Warm Rose-Gold */
+        body.theme-him {
+            --bg-gradient: radial-gradient(ellipse at 20% 0%, #241933 0%, #12101f 45%, #09080f 100%);
+            --card-bg: linear-gradient(145deg, rgba(255, 245, 240, 0.07), rgba(255, 240, 245, 0.02));
+            --card-border: rgba(229, 184, 105, 0.25);
+            --card-shadow: 0 14px 42px rgba(0, 0, 0, 0.6);
+            --text-primary: #fcf6f0;
+            --text-secondary: #bfa9b8;
+            --accent: #e5b869;
+            --accent-hover: #f2cf8e;
+            --accent-soft: rgba(229, 184, 105, 0.15);
+            --accent-text: #120d19;
+            --input-bg: rgba(20, 14, 30, 0.65);
+            --font-heading: 'Playfair Display', 'Cormorant Garamond', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-body: 'Inter', sans-serif;
+            --badge-him-bg: rgba(229, 184, 105, 0.18);
+            --badge-him-text: #f3d28f;
+            --badge-her-bg: rgba(230, 145, 160, 0.18);
+            --badge-her-text: #f6c2cb;
+        }
+
+        /* Theme: Her (040209) - Soft Candlelit Blush, Warm Ivory & Dusty Rose */
+        body.theme-her {
+            --bg-gradient: radial-gradient(ellipse at 80% 0%, #fff4f2 0%, #fce8e6 45%, #f5d8d5 100%);
+            --card-bg: rgba(255, 250, 248, 0.78);
+            --card-border: rgba(196, 109, 118, 0.24);
+            --card-shadow: 0 14px 36px rgba(145, 76, 86, 0.1);
+            --text-primary: #4a262c;
+            --text-secondary: #85525a;
+            --accent: #c86472;
+            --accent-hover: #b25260;
+            --accent-soft: rgba(200, 100, 114, 0.12);
+            --accent-text: #ffffff;
+            --input-bg: rgba(255, 255, 255, 0.88);
+            --font-heading: 'Playfair Display', 'Cormorant Garamond', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-body: 'Inter', sans-serif;
+            --badge-him-bg: rgba(90, 72, 112, 0.12);
+            --badge-him-text: #564270;
+            --badge-her-bg: rgba(200, 100, 114, 0.15);
+            --badge-her-text: #a34351;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background 0.6s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: var(--font-heading);
+        }
+
+        .font-script {
+            font-family: var(--font-script);
+        }
+
+        /* Dedicated dark romantic style for the lock screen so it never turns white */
+        #lockScreen {
+            background: radial-gradient(circle at top left, #2a1c36, #140f1f 55%, #09060d) !important;
+            color: #fcf6f0 !important;
+        }
+        #lockScreen .glass-card {
+            background: rgba(255, 245, 240, 0.06) !important;
+            border: 1px solid rgba(229, 184, 105, 0.25) !important;
+            color: #fcf6f0 !important;
+        }
+
+        /* Theme: Him (051208) - Dark Luxury Obsidian, Navy & Champagne Gold */
+        body.theme-him {
+            --bg-gradient: radial-gradient(ellipse at 20% 0%, #1c2538 0%, #11131a 45%, #090a0f 100%);
+            --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+            --card-border: rgba(212, 175, 55, 0.22);
+            --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #d4af37;
+            --accent-hover: #e5c158;
+            --accent-soft: rgba(212, 175, 55, 0.14);
+            --accent-text: #0d0f14;
+            --input-bg: rgba(15, 20, 32, 0.6);
+            --font-heading: 'Inter', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --badge-him-bg: rgba(212, 175, 55, 0.18);
+            --badge-him-text: #ebd073;
+            --badge-her-bg: rgba(224, 159, 150, 0.18);
+            --badge-her-text: #f2c0b9;
+        }
+
+        /* Theme: Her (040209) - Soft Warm Romantic Blush-Rose, Cream & Terracotta */
+        body.theme-her {
+            --bg-gradient: radial-gradient(ellipse at 80% 0%, #fdf2f0 0%, #f9ebe6 45%, #f3dfd8 100%);
+            --card-bg: rgba(255, 252, 250, 0.72);
+            --card-border: rgba(201, 123, 107, 0.22);
+            --card-shadow: 0 12px 35px rgba(138, 86, 75, 0.08);
+            --text-primary: #462c27;
+            --text-secondary: #7e5a53;
+            --accent: #c46e5e;
+            --accent-hover: #b05c4d;
+            --accent-soft: rgba(196, 110, 94, 0.12);
+            --accent-text: #ffffff;
+            --input-bg: rgba(255, 255, 255, 0.85);
+            --font-heading: 'Playfair Display', 'Cormorant Garamond', serif;
+            --font-body: 'Inter', sans-serif;
+            --badge-him-bg: rgba(70, 88, 120, 0.12);
+            --badge-him-text: #3d5175;
+            --badge-her-bg: rgba(196, 110, 94, 0.15);
+            --badge-her-text: #a85040;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background 0.6s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: var(--font-heading);
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.4s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .accent-btn {
+            background: var(--accent);
+            color: var(--accent-text);
+            transition: all 0.25s ease;
+        }
+
+        .accent-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px var(--accent-soft);
+        }
+
+        .accent-soft-btn {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--card-border);
+            transition: all 0.25s ease;
+        }
+
+        .accent-soft-btn:hover {
+            background: var(--accent);
+            color: var(--accent-text);
+        }
+
+        .custom-input {
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .custom-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .custom-input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        .keypad-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
+            transition: all 0.18s ease;
+        }
+        .keypad-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: scale(1.04);
+        }
+        .keypad-btn:active {
+            transform: scale(0.95);
+        }
+
+        .pin-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            transition: all 0.2s ease;
+        }
+        .pin-dot.filled {
+            background: #d4af37;
+            border-color: #d4af37;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+            transform: scale(1.15);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--card-border);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .masonry-grid { column-count: 2; }
+        }
+        @media (min-width: 1200px) {
+            .masonry-grid { column-count: 3; }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30">
+
+    <!-- ======================== PASSCODE LOCK SCREEN ======================== -->
+    <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-700"
+         style="background: radial-gradient(circle at top left, #1c2436, #0d1017 55%, #07080b);">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-8 text-center border border-white/10 shadow-2xl">
+            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300/20 to-rose-300/20 border border-white/15">
+                <i class="ph-fill ph-lock-key text-2xl text-amber-300"></i>
+            </div>
+            <h1 class="font-script text-4xl font-normal tracking-wide text-amber-200">Our Happy Moments</h1>
+            <p class="mt-1.5 text-sm text-rose-100/70">Enter your private 6-digit passcode</p>
+
+            <!-- PIN Dots -->
+            <div id="pinDotsContainer" class="my-7 flex justify-center gap-4">
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+            </div>
+
+            <!-- Error Message -->
+            <p id="lockError" class="h-5 text-xs font-medium text-rose-400 transition-opacity opacity-0">
+                Incorrect passcode. Try again.
+            </p>
+
+            <!-- Numeric Keypad -->
+            <div class="mt-4 grid grid-cols-3 gap-3">
+                <button type="button" onclick="enterDigit('1')" class="keypad-btn h-14 rounded-2xl text-xl font-medium">1</button>
+                <button type="button" onclick="enterDigit('2')" class="keypad-btn h-14 rounded-2xl text-xl font-medium">2</button>
+                <button type="button" onclick="enterDigit('3')" class="keypad-btn h-14 rounded-2xl text-xl font-medium">3</button>
+                <button type="button" onclick="enterDigit('4')" class="keypad-btn h-14 rounded-2xl text-xl font-medium">4</button>
+                <button type="button" onclick="enterDigit('5')" class="keypad-btn h-14 rounded-2xl text-xl font-medium">5</button>
+                <button type="button" onclick="enterDigit('6')" class="keypad-btn h-14 rounded-2xl text-xl font-medium">6</button>
+                <button type="button" onclick="enterDigit('7')" class="keypad-btn h-14 rounded-2xl text-xl font-medium">7</button>
+                <button type="button" onclick="enterDigit('8')" class="keypad-btn h-14 rounded-2xl text-xl font-medium">8</button>
+                <button type="button" onclick="enterDigit('9')" class="keypad-btn h-14 rounded-2xl text-xl font-medium">9</button>
+                <button type="button" onclick="clearPin()" class="keypad-btn h-14 rounded-2xl text-xs font-medium uppercase tracking-wider text-slate-400">Clear</button>
+                <button type="button" onclick="enterDigit('0')" class="keypad-btn h-14 rounded-2xl text-xl font-medium">0</button>
+                <button type="button" onclick="backspacePin()" class="keypad-btn flex h-14 items-center justify-center rounded-2xl text-xl text-slate-300" aria-label="Backspace">
+                    <i class="ph ph-backspace"></i>
+                </button>
+            </div>
+
+            <p class="mt-6 text-[11px] text-slate-500">Just for the two of us &hearts;</p>
+        </div>
+    </div>
+
+    <!-- ======================== MAIN APP ======================== -->
+    <div id="mainApp" class="hidden min-h-screen pb-20">
+        <!-- Header -->
+        <header class="sticky top-0 z-30 border-b border-[var(--card-border)] backdrop-blur-xl"
+                style="background: color-mix(in srgb, var(--card-bg) 80%, transparent);">
+            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+                <!-- Brand & Counter -->
+                <div class="flex items-center gap-3">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl" style="background: var(--accent-soft); color: var(--accent);">
+                        <i class="ph-fill ph-heart text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight sm:text-2xl">Our Happy Moments</h1>
+                        <div class="flex items-center gap-2 text-xs" style="color: var(--text-secondary);">
+                            <span id="memoryCountBadge">0 memories saved</span>
+                            <span>&bull;</span>
+                            <span id="daysTogetherBadge">Together always</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions & Profile Badge -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <div id="userBadge" class="flex items-center gap-2 rounded-full border border-[var(--card-border)] px-3.5 py-1.5 text-xs font-medium"
+                         style="background: var(--card-bg);">
+                        <span class="h-2 w-2 rounded-full" style="background: var(--accent);"></span>
+                        <span id="userBadgeText">Welcome</span>
+                    </div>
+
+                    <!-- Cloud Sync Status Pill -->
+                    <button type="button" onclick="loadMemoriesFromCloud()" title="Click to refresh from Google Sheets"
+                            class="flex items-center gap-1.5 rounded-full border border-[var(--card-border)] px-3 py-1.5 text-xs font-medium transition hover:border-[var(--accent)]"
+                            style="background: var(--card-bg); color: var(--text-secondary);">
+                        <i id="syncIcon" class="ph ph-cloud-check text-sm" style="color: var(--accent);"></i>
+                        <span id="syncStatusText" class="hidden sm:inline">Cloud Ready</span>
+                    </button>
+
+                    <button onclick="openMemoryModal()" class="accent-btn flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium shadow-md">
+                        <i class="ph-bold ph-plus"></i>
+                        <span class="hidden sm:inline">Add Memory</span>
+                    </button>
+
+                    <button onclick="lockApp()" title="Lock Diary"
+                            class="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--card-border)] transition hover:border-[var(--accent)]"
+                            style="background: var(--card-bg); color: var(--text-primary);">
+                        <i class="ph ph-lock-simple text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+            <!-- Relationship Counter Banner -->
+            <section id="relationshipCounterBanner" class="glass-card mb-6 rounded-3xl p-5 sm:p-6 fade-in">
+                <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                    <div class="flex items-start gap-3.5">
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl" style="background: var(--accent-soft); color: var(--accent);">
+                            <i class="ph-fill ph-sparkle text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 class="text-lg font-bold tracking-tight sm:text-xl">Our Time Together</h2>
+                                <span id="counterBreakdown" class="rounded-full border border-[var(--card-border)] px-2.5 py-0.5 text-[11px] font-medium" style="color: var(--accent); background: var(--accent-soft);">
+                                    Calculating...
+                                </span>
+                            </div>
+                            <p class="mt-0.5 text-xs sm:text-sm" style="color: var(--text-secondary);">
+                                Counting every moment since <span id="startDateDisplay" class="font-medium" style="color: var(--text-primary);">May 12, 2025</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                        <div class="grid flex-1 grid-cols-4 gap-2 sm:flex-none sm:gap-3">
+                            <div class="rounded-2xl border border-[var(--card-border)] px-3 py-2 text-center sm:min-w-[74px]" style="background: var(--input-bg);">
+                                <div id="relDays" class="text-lg font-bold leading-none sm:text-2xl" style="color: var(--accent);">0</div>
+                                <div class="mt-1 text-[10px] font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Days</div>
+                            </div>
+                            <div class="rounded-2xl border border-[var(--card-border)] px-3 py-2 text-center sm:min-w-[74px]" style="background: var(--input-bg);">
+                                <div id="relHours" class="text-lg font-bold leading-none sm:text-2xl">00</div>
+                                <div class="mt-1 text-[10px] font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Hours</div>
+                            </div>
+                            <div class="rounded-2xl border border-[var(--card-border)] px-3 py-2 text-center sm:min-w-[74px]" style="background: var(--input-bg);">
+                                <div id="relMinutes" class="text-lg font-bold leading-none sm:text-2xl">00</div>
+                                <div class="mt-1 text-[10px] font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Mins</div>
+                            </div>
+                            <div class="rounded-2xl border border-[var(--card-border)] px-3 py-2 text-center sm:min-w-[74px]" style="background: var(--input-bg);">
+                                <div id="relSeconds" class="text-lg font-bold leading-none sm:text-2xl">00</div>
+                                <div class="mt-1 text-[10px] font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Secs</div>
+                            </div>
+                        </div>
+
+                        <button onclick="openDateModal()" class="accent-soft-btn flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium shrink-0">
+                            <i class="ph ph-calendar-blank text-sm"></i>
+                            <span>Edit Date</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- On This Day Throwback Banner -->
+            <section id="onThisDayBanner" class="glass-card mb-6 hidden overflow-hidden rounded-3xl border-[var(--accent)]/40 p-5 sm:p-6 fade-in">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="flex h-9 w-9 items-center justify-center rounded-xl" style="background: var(--accent-soft); color: var(--accent);">
+                            <i class="ph-fill ph-clock-counter-clockwise text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold sm:text-lg">On This Day</h3>
+                            <p id="onThisDaySubtitle" class="text-xs" style="color: var(--text-secondary);">A throwback from our past</p>
+                        </div>
+                    </div>
+                    <button onclick="dismissOnThisDay()" title="Dismiss for this session"
+                            class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border)] transition hover:opacity-80"
+                            style="color: var(--text-secondary);">
+                        <i class="ph ph-x text-sm"></i>
+                    </button>
+                </div>
+                <div id="onThisDayList" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+            </section>
+
+            <!-- Filter & Search Bar -->
+            <div class="glass-card mb-8 flex flex-col gap-4 rounded-3xl p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="relative w-full sm:max-w-xs">
+                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-lg" style="color: var(--text-secondary);"></i>
+                    <input id="searchInput" type="text" placeholder="Search memories..."
+                           oninput="renderMemories()"
+                           class="custom-input w-full rounded-2xl py-2.5 pl-10 pr-4 text-sm">
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="flex rounded-2xl border border-[var(--card-border)] p-1" style="background: var(--input-bg);">
+                        <button onclick="setAuthorFilter('All')" data-author="All" class="author-filter-btn rounded-xl px-3 py-1.5 text-xs font-medium transition">All</button>
+                        <button onclick="setAuthorFilter('Him')" data-author="Him" class="author-filter-btn rounded-xl px-3 py-1.5 text-xs font-medium transition">By Him</button>
+                        <button onclick="setAuthorFilter('Her')" data-author="Her" class="author-filter-btn rounded-xl px-3 py-1.5 text-xs font-medium transition">By Her</button>
+                    </div>
+
+                    <select id="tagFilter" onchange="renderMemories()"
+                            class="custom-input rounded-2xl px-3.5 py-2 text-xs font-medium">
+                        <option value="All">All Moods & Tags</option>
+                        <option value="Date Night">Date Night</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Laughs">Laughs</option>
+                        <option value="Milestone">Milestone</option>
+                        <option value="Cozy">Cozy</option>
+                        <option value="Random">Random</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Memories Grid -->
+            <div id="memoriesGrid" class="masonry-grid"></div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden py-20 text-center">
+                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl" style="background: var(--accent-soft); color: var(--accent);">
+                    <i class="ph ph-images text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold">No memories found</h3>
+                <p class="mt-1 text-sm" style="color: var(--text-secondary);">Try adjusting your filters or capture a brand new moment.</p>
+                <button onclick="openMemoryModal()" class="accent-btn mt-5 rounded-full px-6 py-2.5 text-sm font-medium">
+                    Add First Memory
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- ======================== ADD / EDIT MEMORY MODAL ======================== -->
+    <div id="memoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+        <div class="glass-card max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl p-6 sm:p-8 fade-in">
+            <div class="mb-5 flex items-center justify-between">
+                <h2 id="modalTitle" class="text-2xl font-bold">Capture a Memory</h2>
+                <button onclick="closeMemoryModal()" class="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--card-border)] transition hover:opacity-80">
+                    <i class="ph ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <form id="memoryForm" onsubmit="saveMemory(event)" class="space-y-4">
+                <input type="hidden" id="editMemoryId">
+
+                <div>
+                    <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Photo (Optional)</label>
+                    <label for="photoInput" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--card-border)] p-4 transition hover:border-[var(--accent)]"
+                           style="background: var(--input-bg);">
+                        <div id="photoPreviewWrapper" class="hidden w-full">
+                            <img id="photoPreview" src="" alt="Preview" class="max-h-56 w-full rounded-xl object-cover">
+                            <button type="button" onclick="removeSelectedPhoto(event)" class="mt-2 w-full rounded-xl py-1.5 text-xs font-medium text-rose-400 hover:bg-rose-500/10">
+                                Remove Photo
+                            </button>
+                        </div>
+                        <div id="photoPlaceholder" class="flex flex-col items-center py-3 text-center">
+                            <i class="ph ph-camera-plus text-3xl" style="color: var(--accent);"></i>
+                            <span class="mt-2 text-sm font-medium">Tap to upload a photo</span>
+                            <span class="text-xs" style="color: var(--text-secondary);">Full original quality &bull; Saved to Google Drive</span>
+                        </div>
+                    </label>
+                    <input id="photoInput" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                </div>
+
+                <div>
+                    <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Title</label>
+                    <input id="memTitle" type="text" required placeholder="e.g., Late night ice cream run"
+                           class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Date</label>
+                        <input id="memDate" type="date" required class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Mood / Tag</label>
+                        <select id="memTag" class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
+                            <option value="Date Night">Date Night</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Laughs">Laughs</option>
+                            <option value="Milestone">Milestone</option>
+                            <option value="Cozy">Cozy</option>
+                            <option value="Random">Random</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Author</label>
+                    <select id="memAuthor" class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
+                        <option value="Him">Added by Him</option>
+                        <option value="Her">Added by Her</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">The Story / Note</label>
+                    <textarea id="memNote" rows="4" required placeholder="Write down what made this moment special..."
+                              class="custom-input w-full resize-none rounded-2xl px-4 py-3 text-sm leading-relaxed"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeMemoryModal()"
+                            class="rounded-full border border-[var(--card-border)] px-5 py-2.5 text-sm font-medium transition hover:opacity-80">
+                        Cancel
+                    </button>
+                    <button id="saveMemoryBtn" type="submit" class="accent-btn flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium disabled:opacity-60">
+                        <span>Save Memory</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================== LIGHTBOX MODAL ======================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md" onclick="closeLightbox()">
+        <div class="glass-card relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl p-4 sm:p-6 fade-in" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition hover:bg-black/80">
+                <i class="ph ph-x text-xl"></i>
+            </button>
+
+            <div class="flex flex-col gap-6 md:flex-row">
+                <div id="lightboxImgContainer" class="flex-1 overflow-hidden rounded-2xl bg-black/20">
+                    <img id="lightboxImg" src="" alt="Memory" class="max-h-[68vh] w-full object-contain">
+                </div>
+                <div class="flex flex-col justify-between md:w-80">
+                    <div>
+                        <div class="mb-3 flex flex-wrap items-center gap-2">
+                            <span id="lightboxAuthor" class="rounded-full px-3 py-1 text-xs font-medium"></span>
+                            <span id="lightboxTag" class="rounded-full border border-[var(--card-border)] px-3 py-1 text-xs font-medium" style="color: var(--text-secondary);"></span>
+                        </div>
+                        <h2 id="lightboxTitle" class="text-2xl font-bold leading-tight"></h2>
+                        <p id="lightboxDate" class="mt-1 text-xs" style="color: var(--text-secondary);"></p>
+                        <p id="lightboxNote" class="mt-5 whitespace-pre-line text-sm leading-relaxed" style="color: var(--text-primary);"></p>
+                    </div>
+                    <div class="mt-6 flex items-center gap-2 border-t border-[var(--card-border)] pt-4">
+                        <button id="lightboxEditBtn" class="accent-soft-btn flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-medium">
+                            <i class="ph ph-pencil-simple"></i> Edit
+                        </button>
+                        <button id="lightboxDeleteBtn" class="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 py-2 text-xs font-medium text-rose-400 transition hover:bg-rose-500 hover:text-white">
+                            <i class="ph ph-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== DELETE CONFIRMATION MODAL ======================== -->
+    <div id="deleteModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-6 text-center fade-in">
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-400">
+                <i class="ph ph-trash text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-bold">Delete this memory?</h3>
+            <p class="mt-1 text-sm" style="color: var(--text-secondary);">This cannot be undone.</p>
+            <div class="mt-6 flex gap-3">
+                <button onclick="closeDeleteModal()" class="flex-1 rounded-full border border-[var(--card-border)] py-2.5 text-sm font-medium">Cancel</button>
+                <button id="confirmDeleteBtn" onclick="confirmDeleteMemory()" class="flex-1 rounded-full bg-rose-500 py-2.5 text-sm font-medium text-white transition hover:bg-rose-600 disabled:opacity-60">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== EDIT RELATIONSHIP START DATE MODAL ======================== -->
+    <div id="dateModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-6 fade-in">
+            <div class="mb-4 flex items-center justify-between">
+                <h3 class="text-lg font-bold">Our Start Date</h3>
+                <button onclick="closeDateModal()" class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border)]">
+                    <i class="ph ph-x text-sm"></i>
+                </button>
+            </div>
+            <p class="mb-4 text-xs leading-relaxed" style="color: var(--text-secondary);">
+                Choose your anniversary or the day your story began to update the live counter.
+            </p>
+            <form onsubmit="saveRelationshipDate(event)" class="space-y-4">
+                <input id="relationshipDateInput" type="date" required class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeDateModal()" class="flex-1 rounded-full border border-[var(--card-border)] py-2.5 text-sm font-medium">Cancel</button>
+                    <button type="submit" class="accent-btn flex-1 rounded-full py-2.5 text-sm font-medium">Save Date</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ======================== STATE & CONSTANTS ========================
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxmzAy5I0s7x_q9FLwBlMH9KDLz1VPP_38asWDb9F2ye9WV5Gk-1AH7R1qxmnT_kVsJ/exec';
+
+        const PASSCODES = {
+            '051208': { role: 'Him', label: 'Logged in as Him', theme: 'theme-him' },
+            '040209': { role: 'Her', label: 'Logged in as Her', theme: 'theme-her' }
+        };
+        const STORAGE_KEY = 'our_happy_moments_cache_v1';
+        const REL_DATE_KEY = 'our_happy_moments_start_date';
+        const DEFAULT_START_DATE = '2025-05-12';
+
+        let currentPin = '';
+        let currentUser = null;
+        let memories = [];
+        let authorFilter = 'All';
+        let uploadedPhotoBase64 = '';
+        let pendingPhoto = null;
+        let pendingDeleteId = null;
+        let relationshipStartDate = DEFAULT_START_DATE;
+        let counterInterval = null;
+        let onThisDayDismissed = false;
+
+        // ======================== INIT ========================
+        window.onload = function () {
+            loadMemories();
+            loadRelationshipDate();
+            updateAuthorFilterButtons();
+            document.addEventListener('keydown', handleKeydown);
+        };
+
+        function loadRelationshipDate() {
+            try {
+                relationshipStartDate = localStorage.getItem(REL_DATE_KEY) || DEFAULT_START_DATE;
+            } catch (e) {
+                relationshipStartDate = DEFAULT_START_DATE;
+            }
+        }
+
+        function startRelationshipCounter() {
+            if (counterInterval) clearInterval(counterInterval);
+            updateRelationshipCounter();
+            counterInterval = setInterval(updateRelationshipCounter, 1000);
+        }
+
+        function updateRelationshipCounter() {
+            const start = new Date(relationshipStartDate + 'T00:00:00');
+            const now = new Date();
+            const diffMs = Math.max(0, now - start);
+
+            const totalSeconds = Math.floor(diffMs / 1000);
+            const days = Math.floor(totalSeconds / (3600 * 24));
+            const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            document.getElementById('relDays').textContent = days.toLocaleString();
+            document.getElementById('relHours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('relMinutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('relSeconds').textContent = String(seconds).padStart(2, '0');
+            document.getElementById('startDateDisplay').textContent = formatDate(relationshipStartDate);
+
+            let years = now.getFullYear() - start.getFullYear();
+            let months = now.getMonth() - start.getMonth();
+            if (now.getDate() < start.getDate()) months--;
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            const parts = [];
+            if (years > 0) parts.push(`${years} ${years === 1 ? 'year' : 'years'}`);
+            if (months > 0) parts.push(`${months} ${months === 1 ? 'month' : 'months'}`);
+            document.getElementById('counterBreakdown').textContent =
+                parts.length > 0 ? parts.join(', ') : `${days} ${days === 1 ? 'day' : 'days'} strong`;
+        }
+
+        function openDateModal() {
+            document.getElementById('relationshipDateInput').value = relationshipStartDate;
+            const modal = document.getElementById('dateModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDateModal() {
+            const modal = document.getElementById('dateModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveRelationshipDate(event) {
+            event.preventDefault();
+            const val = document.getElementById('relationshipDateInput').value;
+            if (!val) return;
+            relationshipStartDate = val;
+            try {
+                localStorage.setItem(REL_DATE_KEY, val);
+            } catch (e) {
+                console.error('Could not save relationship date:', e);
+            }
+            updateRelationshipCounter();
+            updateHeaderStats();
+            closeDateModal();
+        }
+
+        // ======================== CLOUD SYNC ========================
+        function setSyncStatus(state, message) {
+            const textEl = document.getElementById('syncStatusText');
+            const iconEl = document.getElementById('syncIcon');
+            if (!textEl || !iconEl) return;
+
+            textEl.textContent = message;
+            iconEl.className = 'ph text-sm';
+            if (state === 'syncing') {
+                iconEl.classList.add('ph-arrows-clockwise', 'animate-spin');
+                iconEl.style.color = 'var(--accent)';
+            } else if (state === 'ok') {
+                iconEl.classList.add('ph-cloud-check');
+                iconEl.style.color = '#10b981';
+            } else if (state === 'error') {
+                iconEl.classList.add('ph-cloud-slash');
+                iconEl.style.color = '#f43f5e';
+            }
+        }
+
+        function loadMemories() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                memories = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                console.error('Failed to load cached memories:', e);
+                memories = [];
+            }
+        }
+
+        async function loadMemoriesFromCloud() {
+            setSyncStatus('syncing', 'Syncing...');
+            try {
+                const res = await fetch(SCRIPT_URL);
+                const data = await res.json();
+                if (data.status === 'ok' && Array.isArray(data.memories)) {
+                    memories = data.memories.map(m => ({
+                        id: String(m.id || ''),
+                        title: String(m.title || ''),
+                        date: String(m.date || ''),
+                        tag: String(m.tag || 'Random'),
+                        author: String(m.author || 'Him'),
+                        note: String(m.note || ''),
+                        image: String(m.photo || m.image || '')
+                    }));
+                    saveToStorage();
+                    renderOnThisDay();
+                    renderMemories();
+                    setSyncStatus('ok', 'Synced');
+                } else {
+                    throw new Error('Unexpected response format');
+                }
+            } catch (err) {
+                console.warn('Cloud fetch failed, using cached memories:', err);
+                setSyncStatus('error', 'Offline');
+                renderOnThisDay();
+                renderMemories();
+            }
+        }
+
+        function saveToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(memories));
+            } catch (e) {
+                console.error('Storage cache quota exceeded:', e);
+            }
+        }
+
+        // ======================== PASSCODE LOGIC ========================
+        function handleKeydown(e) {
+            const lockVisible = !document.getElementById('lockScreen').classList.contains('hidden');
+            if (!lockVisible) return;
+
+            if (e.key >= '0' && e.key <= '9') {
+                enterDigit(e.key);
+            } else if (e.key === 'Backspace') {
+                backspacePin();
+            } else if (e.key === 'Escape') {
+                clearPin();
+            }
+        }
+
+        function enterDigit(digit) {
+            if (currentPin.length >= 6) return;
+            currentPin += digit;
+            updatePinDots();
+            document.getElementById('lockError').style.opacity = '0';
+
+            if (currentPin.length === 6) {
+                setTimeout(verifyPin, 120);
+            }
+        }
+
+        function backspacePin() {
+            currentPin = currentPin.slice(0, -1);
+            updatePinDots();
+        }
+
+        function clearPin() {
+            currentPin = '';
+            updatePinDots();
+            document.getElementById('lockError').style.opacity = '0';
+        }
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll('#pinDotsContainer .pin-dot');
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('filled', idx < currentPin.length);
+            });
+        }
+
+        function verifyPin() {
+            const match = PASSCODES[currentPin];
+            if (match) {
+                currentUser = match.role;
+                document.body.classList.remove('theme-him', 'theme-her');
+                document.body.classList.add(match.theme);
+                document.getElementById('userBadgeText').textContent = match.label;
+
+                const lockEl = document.getElementById('lockScreen');
+                lockEl.style.opacity = '0';
+                lockEl.style.transform = 'scale(1.04)';
+                setTimeout(() => {
+                    lockEl.classList.add('hidden');
+                    const mainEl = document.getElementById('mainApp');
+                    mainEl.classList.remove('hidden');
+                    mainEl.classList.add('fade-in');
+                    onThisDayDismissed = false;
+                    startRelationshipCounter();
+                    renderOnThisDay();
+                    renderMemories();
+                    loadMemoriesFromCloud();
+                }, 450);
+            } else {
+                const dotsContainer = document.getElementById('pinDotsContainer');
+                const errorEl = document.getElementById('lockError');
+                errorEl.style.opacity = '1';
+                dotsContainer.classList.add('animate-shake');
+                setTimeout(() => {
+                    dotsContainer.classList.remove('animate-shake');
+                    currentPin = '';
+                    updatePinDots();
+                }, 450);
+            }
+        }
+
+        function lockApp() {
+            currentPin = '';
+            currentUser = null;
+            if (counterInterval) {
+                clearInterval(counterInterval);
+                counterInterval = null;
+            }
+            // Reset theme classes so lock screen stays dark and romantic
+            document.body.classList.remove('theme-him', 'theme-her');
+            updatePinDots();
+            document.getElementById('mainApp').classList.add('hidden');
+            const lockEl = document.getElementById('lockScreen');
+            lockEl.classList.remove('hidden');
+            lockEl.style.opacity = '1';
+            lockEl.style.transform = 'scale(1)';
+        }
+
+        // ======================== RENDERING ========================
+        function setAuthorFilter(author) {
+            authorFilter = author;
+            updateAuthorFilterButtons();
+            renderMemories();
+        }
+
+        function updateAuthorFilterButtons() {
+            document.querySelectorAll('.author-filter-btn').forEach(btn => {
+                const isActive = btn.dataset.author === authorFilter;
+                if (isActive) {
+                    btn.style.background = 'var(--accent)';
+                    btn.style.color = 'var(--accent-text)';
+                } else {
+                    btn.style.background = 'transparent';
+                    btn.style.color = 'var(--text-secondary)';
+                }
+            });
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+            const d = new Date(dateStr + 'T00:00:00');
+            return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+
+        function updateHeaderStats() {
+            const count = memories.length;
+            document.getElementById('memoryCountBadge').textContent = `${count} ${count === 1 ? 'memory' : 'memories'} saved`;
+
+            const start = new Date(relationshipStartDate + 'T00:00:00').getTime();
+            const days = Math.max(0, Math.floor((Date.now() - start) / (1000 * 60 * 60 * 24)));
+            document.getElementById('daysTogetherBadge').textContent = `${days.toLocaleString()} days together`;
+        }
+
+        function renderOnThisDay() {
+            const banner = document.getElementById('onThisDayBanner');
+            if (onThisDayDismissed) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            const today = new Date();
+            const tMonth = today.getMonth() + 1;
+            const tDay = today.getDate();
+            const tYear = today.getFullYear();
+
+            const matches = memories.filter(m => {
+                if (!m.date) return false;
+                const d = new Date(m.date + 'T00:00:00');
+                return (d.getMonth() + 1) === tMonth && d.getDate() === tDay;
+            }).sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            if (matches.length === 0) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            banner.classList.remove('hidden');
+            const list = document.getElementById('onThisDayList');
+            document.getElementById('onThisDaySubtitle').textContent =
+                `${matches.length} ${matches.length === 1 ? 'memory' : 'memories'} from ${today.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`;
+
+            list.innerHTML = matches.map(m => {
+                const mYear = new Date(m.date + 'T00:00:00').getFullYear();
+                const diffYears = tYear - mYear;
+                const yearLabel = diffYears > 0
+                    ? `${diffYears} ${diffYears === 1 ? 'year' : 'years'} ago`
+                    : 'Today';
+                const thumb = m.image
+                    ? `<img src="${m.image}" alt="${escapeHtml(m.title)}" class="h-14 w-14 shrink-0 rounded-xl object-cover" onerror="this.style.display='none'">`
+                    : `<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl" style="background: var(--accent-soft); color: var(--accent);"><i class="ph-fill ph-heart text-xl"></i></div>`;
+
+                return `
+                <button type="button" onclick="openLightbox('${m.id}')"
+                        class="flex items-center gap-3 rounded-2xl border border-[var(--card-border)] p-3 text-left transition hover:border-[var(--accent)]"
+                        style="background: var(--input-bg);">
+                    ${thumb}
+                    <div class="min-w-0 flex-1">
+                        <span class="inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold" style="background: var(--accent-soft); color: var(--accent);">
+                            ${yearLabel}
+                        </span>
+                        <h4 class="mt-1 truncate text-sm font-semibold">${escapeHtml(m.title)}</h4>
+                        <p class="truncate text-xs" style="color: var(--text-secondary);">Added by ${escapeHtml(m.author)}</p>
+                    </div>
+                </button>`;
+            }).join('');
+        }
+
+        function dismissOnThisDay() {
+            onThisDayDismissed = true;
+            document.getElementById('onThisDayBanner').classList.add('hidden');
+        }
+
+        function renderMemories() {
+            updateHeaderStats();
+            const grid = document.getElementById('memoriesGrid');
+            const emptyState = document.getElementById('emptyState');
+            const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            const tag = document.getElementById('tagFilter').value;
+
+            const filtered = memories
+                .filter(m => {
+                    if (authorFilter !== 'All' && m.author !== authorFilter) return false;
+                    if (tag !== 'All' && m.tag !== tag) return false;
+                    if (query) {
+                        const haystack = `${m.title} ${m.note} ${m.tag} ${m.author}`.toLowerCase();
+                        if (!haystack.includes(query)) return false;
+                    }
+                    return true;
+                })
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(m => {
+                const badgeStyle = m.author === 'Him'
+                    ? 'background: var(--badge-him-bg); color: var(--badge-him-text);'
+                    : 'background: var(--badge-her-bg); color: var(--badge-her-text);';
+
+                const imgHtml = m.image
+                    ? `<div class="overflow-hidden cursor-pointer" onclick="openLightbox('${m.id}')">
+                           <img src="${m.image}" alt="${escapeHtml(m.title)}" loading="lazy"
+                                class="w-full object-cover transition duration-500 hover:scale-105"
+                                onerror="this.style.display='none'">
+                       </div>`
+                    : '';
+
+                return `
+                <article class="masonry-item memory-card glass-card overflow-hidden rounded-3xl fade-in">
+                    ${imgHtml}
+                    <div class="p-5 sm:p-6">
+                        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold" style="${badgeStyle}">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+                                    Added by ${escapeHtml(m.author)}
+                                </span>
+                                <span class="rounded-full border border-[var(--card-border)] px-2.5 py-0.5 text-[11px] font-medium" style="color: var(--text-secondary);">
+                                    ${escapeHtml(m.tag)}
+                                </span>
+                            </div>
+                            <span class="text-xs" style="color: var(--text-secondary);">${formatDate(m.date)}</span>
+                        </div>
+
+                        <h3 class="cursor-pointer text-xl font-bold leading-snug hover:opacity-80" onclick="openLightbox('${m.id}')">
+                            ${escapeHtml(m.title)}
+                        </h3>
+                        <p class="mt-2.5 whitespace-pre-line text-sm leading-relaxed" style="color: var(--text-secondary);">
+                            ${escapeHtml(m.note)}
+                        </p>
+
+                        <div class="mt-5 flex items-center justify-end gap-2 border-t border-[var(--card-border)] pt-3">
+                            <button onclick="openEditModal('${m.id}')" title="Edit"
+                                    class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border)] transition hover:border-[var(--accent)]"
+                                    style="color: var(--text-secondary);">
+                                <i class="ph ph-pencil-simple text-sm"></i>
+                            </button>
+                            <button onclick="promptDeleteMemory('${m.id}')" title="Delete"
+                                    class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border)] text-rose-400 transition hover:bg-rose-500/15">
+                                <i class="ph ph-trash text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // ======================== UNCOMPRESSED PHOTO UPLOAD ========================
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                pendingPhoto = {
+                    base64: e.target.result,
+                    mimeType: file.type || 'image/jpeg',
+                    name: file.name || `memory_${Date.now()}.jpg`
+                };
+                uploadedPhotoBase64 = e.target.result;
+                showPhotoPreview(uploadedPhotoBase64);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function showPhotoPreview(src) {
+            document.getElementById('photoPreview').src = src;
+            document.getElementById('photoPreviewWrapper').classList.remove('hidden');
+            document.getElementById('photoPlaceholder').classList.add('hidden');
+        }
+
+        function removeSelectedPhoto(e) {
+            if (e) e.preventDefault();
+            uploadedPhotoBase64 = '';
+            pendingPhoto = null;
+            document.getElementById('photoInput').value = '';
+            document.getElementById('photoPreviewWrapper').classList.add('hidden');
+            document.getElementById('photoPlaceholder').classList.remove('hidden');
+        }
+
+        // ======================== ADD / EDIT / DELETE (CLOUD SYNCED) ========================
+        function openMemoryModal() {
+            document.getElementById('modalTitle').textContent = 'Capture a Memory';
+            document.getElementById('editMemoryId').value = '';
+            document.getElementById('memoryForm').reset();
+            document.getElementById('memDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('memAuthor').value = currentUser || 'Him';
+            removeSelectedPhoto();
+
+            const modal = document.getElementById('memoryModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openEditModal(id) {
+            const mem = memories.find(m => m.id === id);
+            if (!mem) return;
+            closeLightbox();
+
+            document.getElementById('modalTitle').textContent = 'Edit Memory';
+            document.getElementById('editMemoryId').value = mem.id;
+            document.getElementById('memTitle').value = mem.title;
+            document.getElementById('memDate').value = mem.date;
+            document.getElementById('memTag').value = mem.tag || 'Random';
+            document.getElementById('memAuthor').value = mem.author || 'Him';
+            document.getElementById('memNote').value = mem.note;
+
+            pendingPhoto = null;
+            if (mem.image) {
+                uploadedPhotoBase64 = mem.image;
+                showPhotoPreview(mem.image);
+            } else {
+                removeSelectedPhoto();
+            }
+
+            const modal = document.getElementById('memoryModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMemoryModal() {
+            const modal = document.getElementById('memoryModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function saveMemory(event) {
+            event.preventDefault();
+            const saveBtn = document.getElementById('saveMemoryBtn');
+            const editId = document.getElementById('editMemoryId').value;
+            const title = document.getElementById('memTitle').value.trim();
+            const date = document.getElementById('memDate').value;
+            const tag = document.getElementById('memTag').value;
+            const author = document.getElementById('memAuthor').value || currentUser || 'Him';
+            const note = document.getElementById('memNote').value.trim();
+            const id = editId || ('mem-' + Date.now());
+
+            const existingMem = editId ? memories.find(m => m.id === editId) : null;
+            const existingPhotoUrl = (!pendingPhoto && uploadedPhotoBase64)
+                ? (existingMem ? existingMem.image : uploadedPhotoBase64)
+                : '';
+
+            const payload = {
+                action: 'save',
+                id,
+                title,
+                date,
+                tag,
+                author,
+                note,
+                existingPhotoUrl,
+                photoBase64: pendingPhoto ? pendingPhoto.base64 : null,
+                photoMimeType: pendingPhoto ? pendingPhoto.mimeType : null,
+                photoName: pendingPhoto ? pendingPhoto.name : null
+            };
+
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<i class="ph ph-arrows-clockwise animate-spin"></i><span>Saving...</span>';
+            setSyncStatus('syncing', 'Uploading...');
+
+            try {
+                const res = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (result.status === 'ok') {
+                    pendingPhoto = null;
+                    closeMemoryModal();
+                    await loadMemoriesFromCloud();
+                } else {
+                    throw new Error(result.message || 'Save failed');
+                }
+            } catch (err) {
+                console.error('Failed to save to cloud:', err);
+                setSyncStatus('error', 'Save Failed');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = '<span>Save Memory</span>';
+            }
+        }
+
+        function promptDeleteMemory(id) {
+            pendingDeleteId = id;
+            const modal = document.getElementById('deleteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            const modal = document.getElementById('deleteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function confirmDeleteMemory() {
+            if (!pendingDeleteId) return;
+            const delBtn = document.getElementById('confirmDeleteBtn');
+            delBtn.disabled = true;
+            delBtn.textContent = 'Deleting...';
+            setSyncStatus('syncing', 'Deleting...');
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'delete', id: pendingDeleteId })
+                });
+                closeDeleteModal();
+                closeLightbox();
+                await loadMemoriesFromCloud();
+            } catch (err) {
+                console.error('Failed to delete from cloud:', err);
+                setSyncStatus('error', 'Delete Failed');
+            } finally {
+                delBtn.disabled = false;
+                delBtn.textContent = 'Delete';
+            }
+        }
+
+        // ======================== LIGHTBOX ========================
+        function openLightbox(id) {
+            const mem = memories.find(m => m.id === id);
+            if (!mem) return;
+
+            const imgContainer = document.getElementById('lightboxImgContainer');
+            if (mem.image) {
+                document.getElementById('lightboxImg').src = mem.image;
+                imgContainer.classList.remove('hidden');
+            } else {
+                imgContainer.classList.add('hidden');
+            }
+
+            const authorEl = document.getElementById('lightboxAuthor');
+            authorEl.textContent = `Added by ${mem.author}`;
+            authorEl.style.cssText = mem.author === 'Him'
+                ? 'background: var(--badge-him-bg); color: var(--badge-him-text);'
+                : 'background: var(--badge-her-bg); color: var(--badge-her-text);';
+
+            document.getElementById('lightboxTag').textContent = mem.tag;
+            document.getElementById('lightboxTitle').textContent = mem.title;
+            document.getElementById('lightboxDate').textContent = formatDate(mem.date);
+            document.getElementById('lightboxNote').textContent = mem.note;
+
+            document.getElementById('lightboxEditBtn').onclick = () => openEditModal(mem.id);
+            document.getElementById('lightboxDeleteBtn').onclick = () => promptDeleteMemory(mem.id);
+
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
