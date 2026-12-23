@@ -113,66 +113,6 @@
             color: #fcf6f0 !important;
         }
 
-        /* Theme: Him (051208) - Dark Luxury Obsidian, Navy & Champagne Gold */
-        body.theme-him {
-            --bg-gradient: radial-gradient(ellipse at 20% 0%, #1c2538 0%, #11131a 45%, #090a0f 100%);
-            --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-            --card-border: rgba(212, 175, 55, 0.22);
-            --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent: #d4af37;
-            --accent-hover: #e5c158;
-            --accent-soft: rgba(212, 175, 55, 0.14);
-            --accent-text: #0d0f14;
-            --input-bg: rgba(15, 20, 32, 0.6);
-            --font-heading: 'Inter', sans-serif;
-            --font-body: 'Inter', sans-serif;
-            --badge-him-bg: rgba(212, 175, 55, 0.18);
-            --badge-him-text: #ebd073;
-            --badge-her-bg: rgba(224, 159, 150, 0.18);
-            --badge-her-text: #f2c0b9;
-        }
-
-        /* Theme: Her (040209) - Soft Warm Romantic Blush-Rose, Cream & Terracotta */
-        body.theme-her {
-            --bg-gradient: radial-gradient(ellipse at 80% 0%, #fdf2f0 0%, #f9ebe6 45%, #f3dfd8 100%);
-            --card-bg: rgba(255, 252, 250, 0.72);
-            --card-border: rgba(201, 123, 107, 0.22);
-            --card-shadow: 0 12px 35px rgba(138, 86, 75, 0.08);
-            --text-primary: #462c27;
-            --text-secondary: #7e5a53;
-            --accent: #c46e5e;
-            --accent-hover: #b05c4d;
-            --accent-soft: rgba(196, 110, 94, 0.12);
-            --accent-text: #ffffff;
-            --input-bg: rgba(255, 255, 255, 0.85);
-            --font-heading: 'Playfair Display', 'Cormorant Garamond', serif;
-            --font-body: 'Inter', sans-serif;
-            --badge-him-bg: rgba(70, 88, 120, 0.12);
-            --badge-him-text: #3d5175;
-            --badge-her-bg: rgba(196, 110, 94, 0.15);
-            --badge-her-text: #a85040;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-primary);
-            min-height: 100vh;
-            transition: background 0.6s ease, color 0.4s ease;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, .font-heading {
-            font-family: var(--font-heading);
-        }
-
         .glass-card {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
@@ -237,7 +177,7 @@
         }
         .keypad-btn:hover {
             background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(212, 175, 55, 0.4);
+            border-color: rgba(229, 184, 105, 0.45);
             transform: scale(1.04);
         }
         .keypad-btn:active {
@@ -252,9 +192,9 @@
             transition: all 0.2s ease;
         }
         .pin-dot.filled {
-            background: #d4af37;
-            border-color: #d4af37;
-            box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+            background: #e5b869;
+            border-color: #e5b869;
+            box-shadow: 0 0 12px rgba(229, 184, 105, 0.6);
             transform: scale(1.15);
         }
 
@@ -309,7 +249,7 @@
 
     <!-- ======================== PASSCODE LOCK SCREEN ======================== -->
     <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-700"
-         style="background: radial-gradient(circle at top left, #1c2436, #0d1017 55%, #07080b);">
+         style="background: radial-gradient(circle at top left, #2a1c36, #140f1f 55%, #09060d);">
         <div class="glass-card w-full max-w-sm rounded-3xl p-8 text-center border border-white/10 shadow-2xl">
             <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300/20 to-rose-300/20 border border-white/15">
                 <i class="ph-fill ph-lock-key text-2xl text-amber-300"></i>
@@ -350,7 +290,7 @@
                 </button>
             </div>
 
-            <p class="mt-6 text-[11px] text-slate-500">Just for the two of us &hearts;</p>
+            <p class="mt-6 text-[11px] text-rose-200/50">Just for the two of us &hearts;</p>
         </div>
     </div>
 
@@ -722,7 +662,8 @@
         }
 
         function updateRelationshipCounter() {
-            const start = new Date(relationshipStartDate + 'T00:00:00');
+            const normStart = normalizeDateString(relationshipStartDate) || DEFAULT_START_DATE;
+            const start = new Date(normStart + 'T00:00:00');
             const now = new Date();
             const diffMs = Math.max(0, now - start);
 
@@ -736,7 +677,7 @@
             document.getElementById('relHours').textContent = String(hours).padStart(2, '0');
             document.getElementById('relMinutes').textContent = String(minutes).padStart(2, '0');
             document.getElementById('relSeconds').textContent = String(seconds).padStart(2, '0');
-            document.getElementById('startDateDisplay').textContent = formatDate(relationshipStartDate);
+            document.getElementById('startDateDisplay').textContent = formatDate(normStart);
 
             let years = now.getFullYear() - start.getFullYear();
             let months = now.getMonth() - start.getMonth();
@@ -753,7 +694,7 @@
         }
 
         function openDateModal() {
-            document.getElementById('relationshipDateInput').value = relationshipStartDate;
+            document.getElementById('relationshipDateInput').value = normalizeDateString(relationshipStartDate) || DEFAULT_START_DATE;
             const modal = document.getElementById('dateModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -769,15 +710,36 @@
             event.preventDefault();
             const val = document.getElementById('relationshipDateInput').value;
             if (!val) return;
-            relationshipStartDate = val;
+            relationshipStartDate = normalizeDateString(val);
             try {
-                localStorage.setItem(REL_DATE_KEY, val);
+                localStorage.setItem(REL_DATE_KEY, relationshipStartDate);
             } catch (e) {
                 console.error('Could not save relationship date:', e);
             }
             updateRelationshipCounter();
             updateHeaderStats();
             closeDateModal();
+        }
+
+        // ======================== FILTER CONTROLS ========================
+        function setAuthorFilter(author) {
+            authorFilter = author;
+            updateAuthorFilterButtons();
+            renderMemories();
+        }
+
+        function updateAuthorFilterButtons() {
+            const buttons = document.querySelectorAll('.author-filter-btn');
+            buttons.forEach(btn => {
+                const isActive = btn.dataset.author === authorFilter;
+                if (isActive) {
+                    btn.style.background = 'var(--accent)';
+                    btn.style.color = 'var(--accent-text)';
+                } else {
+                    btn.style.background = 'transparent';
+                    btn.style.color = 'var(--text-secondary)';
+                }
+            });
         }
 
         // ======================== CLOUD SYNC ========================
@@ -803,7 +765,10 @@
         function loadMemories() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                memories = raw ? JSON.parse(raw) : [];
+                const parsed = raw ? JSON.parse(raw) : [];
+                memories = Array.isArray(parsed)
+                    ? parsed.map(m => ({ ...m, date: normalizeDateString(m.date), tag: m.tag || 'Random' }))
+                    : [];
             } catch (e) {
                 console.error('Failed to load cached memories:', e);
                 memories = [];
@@ -813,13 +778,14 @@
         async function loadMemoriesFromCloud() {
             setSyncStatus('syncing', 'Syncing...');
             try {
-                const res = await fetch(SCRIPT_URL);
+                const url = `${SCRIPT_URL}${SCRIPT_URL.includes('?') ? '&' : '?'}t=${Date.now()}`;
+                const res = await fetch(url);
                 const data = await res.json();
                 if (data.status === 'ok' && Array.isArray(data.memories)) {
                     memories = data.memories.map(m => ({
                         id: String(m.id || ''),
                         title: String(m.title || ''),
-                        date: String(m.date || ''),
+                        date: normalizeDateString(m.date),
                         tag: String(m.tag || 'Random'),
                         author: String(m.author || 'Him'),
                         note: String(m.note || ''),
@@ -943,29 +909,49 @@
             lockEl.style.transform = 'scale(1)';
         }
 
-        // ======================== RENDERING ========================
-        function setAuthorFilter(author) {
-            authorFilter = author;
-            updateAuthorFilterButtons();
-            renderMemories();
-        }
-
-        function updateAuthorFilterButtons() {
-            document.querySelectorAll('.author-filter-btn').forEach(btn => {
-                const isActive = btn.dataset.author === authorFilter;
-                if (isActive) {
-                    btn.style.background = 'var(--accent)';
-                    btn.style.color = 'var(--accent-text)';
-                } else {
-                    btn.style.background = 'transparent';
-                    btn.style.color = 'var(--text-secondary)';
-                }
-            });
+        // ======================== DATE & RENDER HELPERS ========================
+        function normalizeDateString(raw) {
+            if (!raw) return '';
+            if (raw instanceof Date && !isNaN(raw.getTime())) {
+                const y = raw.getFullYear();
+                const m = String(raw.getMonth() + 1).padStart(2, '0');
+                const d = String(raw.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            }
+            const s = String(raw).trim();
+            if (!s) return '';
+            // Already YYYY-MM-DD
+            if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+            // ISO string like 2026-12-23T00:00:00.000Z -> take first 10 chars
+            const isoMatch = s.match(/^(\d{4}-\d{2}-\d{2})T/);
+            if (isoMatch) return isoMatch[1];
+            // Handle slash dates like DD/MM/YYYY or MM/DD/YYYY
+            const slashMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+            if (slashMatch) {
+                const p1 = parseInt(slashMatch[1], 10);
+                const p2 = parseInt(slashMatch[2], 10);
+                const yr = slashMatch[3];
+                const month = p1 > 12 ? p2 : p1;
+                const day = p1 > 12 ? p1 : p2;
+                return `${yr}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            }
+            const parsed = new Date(s);
+            if (!isNaN(parsed.getTime())) {
+                const y = parsed.getFullYear();
+                const m = String(parsed.getMonth() + 1).padStart(2, '0');
+                const d = String(parsed.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            }
+            return s;
         }
 
         function formatDate(dateStr) {
             if (!dateStr) return '';
-            const d = new Date(dateStr + 'T00:00:00');
+            const normalized = normalizeDateString(dateStr);
+            const d = /^\d{4}-\d{2}-\d{2}$/.test(normalized)
+                ? new Date(normalized + 'T00:00:00')
+                : new Date(dateStr);
+            if (isNaN(d.getTime())) return String(dateStr);
             return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
         }
 
@@ -973,7 +959,8 @@
             const count = memories.length;
             document.getElementById('memoryCountBadge').textContent = `${count} ${count === 1 ? 'memory' : 'memories'} saved`;
 
-            const start = new Date(relationshipStartDate + 'T00:00:00').getTime();
+            const normStart = normalizeDateString(relationshipStartDate) || DEFAULT_START_DATE;
+            const start = new Date(normStart + 'T00:00:00').getTime();
             const days = Math.max(0, Math.floor((Date.now() - start) / (1000 * 60 * 60 * 24)));
             document.getElementById('daysTogetherBadge').textContent = `${days.toLocaleString()} days together`;
         }
@@ -991,10 +978,12 @@
             const tYear = today.getFullYear();
 
             const matches = memories.filter(m => {
-                if (!m.date) return false;
-                const d = new Date(m.date + 'T00:00:00');
+                const norm = normalizeDateString(m.date);
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(norm)) return false;
+                const d = new Date(norm + 'T00:00:00');
+                if (isNaN(d.getTime())) return false;
                 return (d.getMonth() + 1) === tMonth && d.getDate() === tDay;
-            }).sort((a, b) => new Date(a.date) - new Date(b.date));
+            }).sort((a, b) => new Date(normalizeDateString(a.date)) - new Date(normalizeDateString(b.date)));
 
             if (matches.length === 0) {
                 banner.classList.add('hidden');
@@ -1007,7 +996,8 @@
                 `${matches.length} ${matches.length === 1 ? 'memory' : 'memories'} from ${today.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`;
 
             list.innerHTML = matches.map(m => {
-                const mYear = new Date(m.date + 'T00:00:00').getFullYear();
+                const norm = normalizeDateString(m.date);
+                const mYear = new Date(norm + 'T00:00:00').getFullYear();
                 const diffYears = tYear - mYear;
                 const yearLabel = diffYears > 0
                     ? `${diffYears} ${diffYears === 1 ? 'year' : 'years'} ago`
@@ -1047,14 +1037,14 @@
             const filtered = memories
                 .filter(m => {
                     if (authorFilter !== 'All' && m.author !== authorFilter) return false;
-                    if (tag !== 'All' && m.tag !== tag) return false;
+                    if (tag !== 'All' && (m.tag || 'Random') !== tag) return false;
                     if (query) {
-                        const haystack = `${m.title} ${m.note} ${m.tag} ${m.author}`.toLowerCase();
+                        const haystack = `${m.title} ${m.note} ${m.tag || 'Random'} ${m.author}`.toLowerCase();
                         if (!haystack.includes(query)) return false;
                     }
                     return true;
                 })
-                .sort((a, b) => new Date(b.date) - new Date(a.date));
+                .sort((a, b) => new Date(normalizeDateString(b.date)) - new Date(normalizeDateString(a.date)));
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
@@ -1087,7 +1077,7 @@
                                     Added by ${escapeHtml(m.author)}
                                 </span>
                                 <span class="rounded-full border border-[var(--card-border)] px-2.5 py-0.5 text-[11px] font-medium" style="color: var(--text-secondary);">
-                                    ${escapeHtml(m.tag)}
+                                    ${escapeHtml(m.tag || 'Random')}
                                 </span>
                             </div>
                             <span class="text-xs" style="color: var(--text-secondary);">${formatDate(m.date)}</span>
@@ -1179,7 +1169,7 @@
             document.getElementById('modalTitle').textContent = 'Edit Memory';
             document.getElementById('editMemoryId').value = mem.id;
             document.getElementById('memTitle').value = mem.title;
-            document.getElementById('memDate').value = mem.date;
+            document.getElementById('memDate').value = normalizeDateString(mem.date);
             document.getElementById('memTag').value = mem.tag || 'Random';
             document.getElementById('memAuthor').value = mem.author || 'Him';
             document.getElementById('memNote').value = mem.note;
@@ -1208,8 +1198,8 @@
             const saveBtn = document.getElementById('saveMemoryBtn');
             const editId = document.getElementById('editMemoryId').value;
             const title = document.getElementById('memTitle').value.trim();
-            const date = document.getElementById('memDate').value;
-            const tag = document.getElementById('memTag').value;
+            const date = normalizeDateString(document.getElementById('memDate').value);
+            const tag = document.getElementById('memTag').value || 'Random';
             const author = document.getElementById('memAuthor').value || currentUser || 'Him';
             const note = document.getElementById('memNote').value.trim();
             const id = editId || ('mem-' + Date.now());
@@ -1318,7 +1308,7 @@
                 ? 'background: var(--badge-him-bg); color: var(--badge-him-text);'
                 : 'background: var(--badge-her-bg); color: var(--badge-her-text);';
 
-            document.getElementById('lightboxTag').textContent = mem.tag;
+            document.getElementById('lightboxTag').textContent = mem.tag || 'Random';
             document.getElementById('lightboxTitle').textContent = mem.title;
             document.getElementById('lightboxDate').textContent = formatDate(mem.date);
             document.getElementById('lightboxNote').textContent = mem.note;
