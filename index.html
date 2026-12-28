@@ -775,91 +775,36 @@
                             <p id="settingsNextVisitVal" class="mt-2 text-lg font-bold" style="color: var(--accent);">Not set yet</p>
                         </div>
                     </div>
+
+                    <!-- Live Notifications Control -->
+                    <div class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--card-border)] p-4" style="background: var(--input-bg);">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl" style="background: var(--accent-soft); color: var(--accent);">
+                                <i class="ph-fill ph-bell-ringing text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold">Mood &amp; Hug Alerts</h3>
+                                <p id="notifStatusDesc" class="text-xs" style="color: var(--text-secondary);">
+                                    Get a push alert when a mood changes or a hug arrives.
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" id="enableNotifBtn" onclick="toggleNotifications()" class="accent-soft-btn rounded-full px-4 py-2 text-xs font-semibold">
+                            Enable Alerts
+                        </button>
+                    </div>
                 </div>
             </section>
         </main>
     </div>
 
-    <!-- ======================== ADD / EDIT MEMORY MODAL ======================== -->
-    <div id="memoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-        <div class="glass-card max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl p-6 sm:p-8 fade-in">
-            <div class="mb-5 flex items-center justify-between">
-                <h2 id="modalTitle" class="text-2xl font-bold">Capture a Memory</h2>
-                <button onclick="closeMemoryModal()" class="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--card-border)] transition hover:opacity-80">
-                    <i class="ph ph-x text-lg"></i>
-                </button>
-            </div>
-
-            <form id="memoryForm" onsubmit="saveMemory(event)" class="space-y-4">
-                <input type="hidden" id="editMemoryId">
-
-                <div>
-                    <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Photo (Optional)</label>
-                    <label for="photoInput" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--card-border)] p-4 transition hover:border-[var(--accent)]"
-                           style="background: var(--input-bg);">
-                        <div id="photoPreviewWrapper" class="hidden w-full">
-                            <img id="photoPreview" src="" alt="Preview" class="max-h-56 w-full rounded-xl object-cover">
-                            <button type="button" onclick="removeSelectedPhoto(event)" class="mt-2 w-full rounded-xl py-1.5 text-xs font-medium text-rose-400 hover:bg-rose-500/10">
-                                Remove Photo
-                            </button>
-                        </div>
-                        <div id="photoPlaceholder" class="flex flex-col items-center py-3 text-center">
-                            <i class="ph ph-camera-plus text-3xl" style="color: var(--accent);"></i>
-                            <span class="mt-2 text-sm font-medium">Tap to upload a photo</span>
-                            <span class="text-xs" style="color: var(--text-secondary);">Full original quality &bull; Saved to Google Drive</span>
-                        </div>
-                    </label>
-                    <input id="photoInput" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
-                </div>
-
-                <div>
-                    <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Title</label>
-                    <input id="memTitle" type="text" required placeholder="e.g., Late night ice cream run"
-                           class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
-                </div>
-
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                        <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Date</label>
-                        <input id="memDate" type="date" required class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
-                    </div>
-                    <div>
-                        <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Mood / Tag</label>
-                        <select id="memTag" class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
-                            <option value="Date Night">Date Night</option>
-                            <option value="Travel">Travel</option>
-                            <option value="Laughs">Laughs</option>
-                            <option value="Milestone">Milestone</option>
-                            <option value="Cozy">Cozy</option>
-                            <option value="Random">Random</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Author</label>
-                    <select id="memAuthor" class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
-                        <option value="Him">Added by Him</option>
-                        <option value="Her">Added by Her</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">The Story / Note</label>
-                    <textarea id="memNote" rows="4" required placeholder="Write down what made this moment special..."
-                              class="custom-input w-full resize-none rounded-2xl px-4 py-3 text-sm leading-relaxed"></textarea>
-                </div>
-
-                <div class="flex items-center justify-end gap-3 pt-2">
-                    <button type="button" onclick="closeMemoryModal()"
-                            class="rounded-full border border-[var(--card-border)] px-5 py-2.5 text-sm font-medium transition hover:opacity-80">
-                        Cancel
-                    </button>
-                    <button id="saveMemoryBtn" type="submit" class="accent-btn flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium disabled:opacity-60">
-                        <span>Save Memory</span>
-                    </button>
-                </div>
-            </form>
+    <!-- Floating Toast Notification -->
+    <div id="liveToast" class="fixed bottom-5 right-5 z-[80] hidden max-w-xs items-center gap-3 rounded-2xl border border-[var(--card-border)] px-4 py-3 shadow-2xl backdrop-blur-xl fade-in"
+         style="background: var(--header-bg); color: var(--text-primary);">
+        <span id="liveToastEmoji" class="text-xl">💕</span>
+        <div class="min-w-0 flex-1">
+            <p id="liveToastTitle" class="text-xs font-bold" style="color: var(--accent);">New Update</p>
+            <p id="liveToastBody" class="truncate text-xs" style="color: var(--text-secondary);"></p>
         </div>
     </div>
 
@@ -1003,6 +948,9 @@
         let pendingPhoto = null;
         let uploadedPhotoBase64 = '';
         let pendingDeleteId = null;
+        let lastKnownSettings = null;
+        let livePollInterval = null;
+        let toastTimer = null;
 
         document.addEventListener('DOMContentLoaded', () => {
             loadMemories();
@@ -1016,12 +964,120 @@
             renderSettingsDatesSummary();
             renderDailyWhisper();
             updateAuthorFilterButtons();
+            updateNotificationButtonUI();
             document.addEventListener('keydown', handleKeydown);
         });
 
-        // ======================== TAB NAVIGATION ========================
-        function switchAppTab(tabName) {
-            activeTab = tabName === 'settings' ? 'settings' : 'moments';
+        // ======================== LIVE PUSH & TOAST NOTIFICATIONS ========================
+        function updateNotificationButtonUI() {
+            const btn = document.getElementById('enableNotifBtn');
+            const desc = document.getElementById('notifStatusDesc');
+            if (!btn || !desc) return;
+            if (!('Notification' in window)) {
+                btn.textContent = 'Not Supported';
+                btn.disabled = true;
+                desc.textContent = 'In-app toast alerts will still appear while open.';
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                btn.textContent = 'Alerts Active ✓';
+                desc.textContent = 'Checking every 30s for new moods & hugs.';
+            } else if (Notification.permission === 'denied') {
+                btn.textContent = 'Blocked in Browser';
+                desc.textContent = 'Allow notifications in site settings to enable push alerts.';
+            } else {
+                btn.textContent = 'Enable Alerts';
+                desc.textContent = 'Get a push alert when a mood changes or a hug arrives.';
+            }
+        }
+
+        async function toggleNotifications() {
+            if (!('Notification' in window)) {
+                showToast('🔔', 'In-App Alerts Only', 'Your browser does not support push notifications.');
+                return;
+            }
+            if (Notification.permission === 'default') {
+                const perm = await Notification.requestPermission();
+                updateNotificationButtonUI();
+                if (perm === 'granted') {
+                    showToast('🔔', 'Alerts Enabled', 'You will be notified when a mood changes or a hug arrives!');
+                }
+            } else if (Notification.permission === 'granted') {
+                showToast('✨', 'Already Active', 'Mood & hug notifications are turned on.');
+            } else {
+                showToast('⚠️', 'Blocked', 'Please enable notifications in your browser settings.');
+            }
+        }
+
+        function triggerPushNotification(emoji, title, body) {
+            showToast(emoji, title, body);
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification(`${emoji} ${title}`, { body, icon: '' });
+                } catch (e) {
+                    console.warn('Notification error:', e);
+                }
+            }
+        }
+
+        function showToast(emoji, title, body) {
+            const toast = document.getElementById('liveToast');
+            if (!toast) return;
+            document.getElementById('liveToastEmoji').textContent = emoji;
+            document.getElementById('liveToastTitle').textContent = title;
+            document.getElementById('liveToastBody').textContent = body;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4500);
+        }
+
+        function checkSettingsForAlerts(newSettings) {
+            if (!newSettings || typeof newSettings !== 'object') return;
+            if (!lastKnownSettings) {
+                lastKnownSettings = { ...newSettings };
+                return;
+            }
+
+            const prevHug = Number(lastKnownSettings.hugCount || 0);
+            const currHug = Number(newSettings.hugCount || 0);
+            if (currHug > prevHug && newSettings.hugLastBy && newSettings.hugLastBy !== currentUser) {
+                triggerPushNotification('🤗', `${newSettings.hugLastBy} sent you a hug!`, `Total hugs: ${currHug}${newSettings.hugLastAt ? ` • ${newSettings.hugLastAt}` : ''}`);
+                spawnHeartBurst();
+            }
+
+            if (currentUser !== 'Him' && newSettings.moodHimText && newSettings.moodHimText !== lastKnownSettings.moodHimText) {
+                triggerPushNotification(newSettings.moodHimEmoji || '🥰', 'Him updated his mood', newSettings.moodHimText);
+            }
+            if (currentUser !== 'Her' && newSettings.moodHerText && newSettings.moodHerText !== lastKnownSettings.moodHerText) {
+                triggerPushNotification(newSettings.moodHerEmoji || '💕', 'Her updated her mood', newSettings.moodHerText);
+            }
+
+            lastKnownSettings = { ...newSettings };
+        }
+
+        function startLivePolling() {
+            if (livePollInterval) clearInterval(livePollInterval);
+            livePollInterval = setInterval(async () => {
+                if (!currentUser) return;
+                try {
+                    const url = `${SCRIPT_URL}${SCRIPT_URL.includes('?') ? '&' : '?'}t=${Date.now()}`;
+                    const res = await fetch(url);
+                    const data = await res.json();
+                    if (data.status === 'ok' && data.settings) {
+                        checkSettingsForAlerts(data.settings);
+                        applySettingsFromDb(data.settings);
+                    }
+                } catch (e) {}
+            }, 30000);
+        }
+
+        // ======================== TAB SWITCHING (MOMENTS VS SETTINGS) ========================
+        function switchAppTab(tab) {
+            activeTab = tab === 'settings' ? 'settings' : 'moments';
             const momentsView = document.getElementById('momentsView');
             const settingsView = document.getElementById('settingsView');
             const tabMomentsBtn = document.getElementById('tabMomentsBtn');
@@ -1029,21 +1085,20 @@
             const hintEl = document.getElementById('activeTabHint');
 
             if (activeTab === 'settings') {
-                momentsView?.classList.add('hidden');
-                settingsView?.classList.remove('hidden');
-                tabMomentsBtn?.classList.remove('active');
-                tabSettingsBtn?.classList.add('active');
-                if (hintEl) hintEl.textContent = 'Customize moods & milestones';
+                if (momentsView) momentsView.classList.add('hidden');
+                if (settingsView) settingsView.classList.remove('hidden');
+                if (tabMomentsBtn) tabMomentsBtn.classList.remove('active');
+                if (tabSettingsBtn) tabSettingsBtn.classList.add('active');
+                if (hintEl) hintEl.textContent = 'Changes sync automatically to your Google Sheet';
                 renderManageMoodsList();
                 renderSettingsDatesSummary();
+                updateNotificationButtonUI();
             } else {
-                settingsView?.classList.add('hidden');
-                momentsView?.classList.remove('hidden');
-                tabSettingsBtn?.classList.remove('active');
-                tabMomentsBtn?.classList.add('active');
+                if (settingsView) settingsView.classList.add('hidden');
+                if (momentsView) momentsView.classList.remove('hidden');
+                if (tabSettingsBtn) tabSettingsBtn.classList.remove('active');
+                if (tabMomentsBtn) tabMomentsBtn.classList.add('active');
                 if (hintEl) hintEl.textContent = 'Synced across Him & Her';
-                renderMoodButtons();
-                renderMoods();
             }
         }
 
@@ -1700,6 +1755,7 @@
                     }));
                     saveToStorage();
                     if (data.settings) {
+                        checkSettingsForAlerts(data.settings);
                         applySettingsFromDb(data.settings);
                     }
                     renderOnThisDay();
@@ -1791,6 +1847,7 @@
                     onThisDayDismissed = false;
                     switchAppTab('moments');
                     startRelationshipCounter();
+                    startLivePolling();
                     renderMoods();
                     renderOnThisDay();
                     renderMemories();
@@ -1823,6 +1880,10 @@
             if (counterInterval) {
                 clearInterval(counterInterval);
                 counterInterval = null;
+            }
+            if (livePollInterval) {
+                clearInterval(livePollInterval);
+                livePollInterval = null;
             }
             document.body.classList.remove('theme-him', 'theme-her');
             updatePinDots();
