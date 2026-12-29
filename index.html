@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Our Happy Moments</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,19 +17,19 @@
         /* ======================== THEME VARIABLES ======================== */
         :root {
             --bg-gradient: radial-gradient(ellipse at 15% 0%, #2d1b3d 0%, #140f21 48%, #09060e 100%);
-            --orb-1: rgba(229, 184, 105, 0.16);
-            --orb-2: rgba(226, 138, 152, 0.18);
-            --card-bg: linear-gradient(145deg, rgba(255, 248, 244, 0.08), rgba(255, 240, 245, 0.025));
-            --card-border: rgba(255, 232, 224, 0.14);
-            --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+            --orb-1: rgba(229, 184, 105, 0.14);
+            --orb-2: rgba(226, 138, 152, 0.14);
+            --card-bg: linear-gradient(145deg, rgba(255, 248, 244, 0.085), rgba(255, 240, 245, 0.03));
+            --card-border: rgba(255, 232, 224, 0.15);
+            --card-shadow: 0 14px 32px rgba(0, 0, 0, 0.44);
             --text-primary: #fdf8f5;
             --text-secondary: #d0bcc7;
             --accent: #e5b869;
             --accent-hover: #f2cf8c;
             --accent-soft: rgba(229, 184, 105, 0.16);
-            --accent-glow: rgba(229, 184, 105, 0.28);
+            --accent-glow: rgba(229, 184, 105, 0.25);
             --accent-text: #140e1a;
-            --input-bg: rgba(255, 255, 255, 0.06);
+            --input-bg: rgba(255, 255, 255, 0.065);
             --font-heading: 'Playfair Display', 'Cormorant Garamond', serif;
             --font-script: 'Great Vibes', cursive;
             --font-body: 'Inter', sans-serif;
@@ -37,94 +37,95 @@
             --badge-him-text: #f3d28f;
             --badge-her-bg: rgba(235, 146, 162, 0.22);
             --badge-her-text: #fac7d0;
-            --header-bg: rgba(18, 13, 28, 0.72);
+            --header-bg: rgba(18, 13, 28, 0.92);
         }
 
         /* Theme: Him (051208) - Midnight Velvet, Deep Plum-Navy & Warm Rose-Gold */
         body.theme-him {
             --bg-gradient: radial-gradient(ellipse at 20% 0%, #2d1f44 0%, #141026 48%, #08060f 100%);
-            --orb-1: rgba(229, 184, 105, 0.18);
-            --orb-2: rgba(164, 120, 210, 0.16);
-            --card-bg: linear-gradient(145deg, rgba(255, 245, 238, 0.085), rgba(255, 235, 242, 0.02));
+            --orb-1: rgba(229, 184, 105, 0.16);
+            --orb-2: rgba(164, 120, 210, 0.14);
+            --card-bg: linear-gradient(145deg, rgba(255, 245, 238, 0.09), rgba(255, 235, 242, 0.025));
             --card-border: rgba(229, 184, 105, 0.26);
-            --card-shadow: 0 22px 54px rgba(0, 0, 0, 0.6);
+            --card-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
             --text-primary: #fcf6f0;
             --text-secondary: #cbb5c6;
             --accent: #e5b869;
             --accent-hover: #f3d28e;
             --accent-soft: rgba(229, 184, 105, 0.16);
-            --accent-glow: rgba(229, 184, 105, 0.3);
+            --accent-glow: rgba(229, 184, 105, 0.26);
             --accent-text: #120d19;
-            --input-bg: rgba(20, 14, 32, 0.68);
+            --input-bg: rgba(20, 14, 32, 0.78);
             --badge-him-bg: rgba(229, 184, 105, 0.2);
             --badge-him-text: #f3d28f;
             --badge-her-bg: rgba(235, 150, 168, 0.22);
             --badge-her-text: #f9c8d2;
-            --header-bg: rgba(16, 12, 28, 0.74);
+            --header-bg: rgba(16, 12, 28, 0.94);
         }
 
         /* Theme: Her (040209) - Soft Candlelit Blush, Warm Ivory & Dusty Rose */
         body.theme-her {
             --bg-gradient: radial-gradient(ellipse at 85% 0%, #fff8f6 0%, #fde8e7 42%, #f5d2d5 100%);
-            --orb-1: rgba(201, 95, 112, 0.15);
-            --orb-2: rgba(244, 178, 168, 0.24);
-            --card-bg: rgba(255, 252, 251, 0.84);
+            --orb-1: rgba(201, 95, 112, 0.12);
+            --orb-2: rgba(244, 178, 168, 0.18);
+            --card-bg: rgba(255, 252, 251, 0.94);
             --card-border: rgba(201, 95, 112, 0.24);
-            --card-shadow: 0 18px 46px rgba(162, 82, 95, 0.13);
+            --card-shadow: 0 12px 28px rgba(162, 82, 95, 0.12);
             --text-primary: #462027;
             --text-secondary: #8a525c;
             --accent: #c95f70;
             --accent-hover: #b24b5c;
             --accent-soft: rgba(201, 95, 112, 0.13);
-            --accent-glow: rgba(201, 95, 112, 0.26);
+            --accent-glow: rgba(201, 95, 112, 0.22);
             --accent-text: #ffffff;
-            --input-bg: rgba(255, 255, 255, 0.92);
+            --input-bg: rgba(255, 255, 255, 0.96);
             --badge-him-bg: rgba(96, 76, 120, 0.13);
             --badge-him-text: #533e6e;
             --badge-her-bg: rgba(201, 95, 112, 0.16);
             --badge-her-text: #a23d4d;
-            --header-bg: rgba(255, 249, 248, 0.8);
+            --header-bg: rgba(255, 249, 248, 0.94);
         }
 
         * {
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             font-family: var(--font-body);
             background: var(--bg-gradient);
-            background-attachment: fixed;
             color: var(--text-primary);
             min-height: 100vh;
-            transition: background 0.6s ease, color 0.4s ease;
+            transition: color 0.25s ease;
             overflow-x: hidden;
             position: relative;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Subtle Ambient Glowing Orbs */
+        /* Lightweight GPU-composited radial ambient glow (no expensive filter: blur over scroll) */
         body::before,
         body::after {
             content: '';
             position: fixed;
             border-radius: 9999px;
-            filter: blur(95px);
             pointer-events: none;
             z-index: 0;
-            transition: background 0.6s ease;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
         }
         body::before {
-            width: 380px;
-            height: 380px;
-            top: -120px;
-            left: -80px;
-            background: var(--orb-1);
+            width: 440px;
+            height: 440px;
+            top: -140px;
+            left: -100px;
+            background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
         }
         body::after {
-            width: 420px;
-            height: 420px;
-            bottom: -140px;
-            right: -100px;
-            background: var(--orb-2);
+            width: 480px;
+            height: 480px;
+            bottom: -160px;
+            right: -120px;
+            background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
         }
 
         #mainApp, #lockScreen {
@@ -144,111 +145,108 @@
         #lockScreen {
             background: radial-gradient(circle at top left, #2d1d3c, #140f21 55%, #09060e) !important;
             color: #fcf6f0 !important;
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: opacity, transform, filter;
+            transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translate3d(0, 0, 0);
+            will-change: opacity, transform;
         }
         #lockScreen.unlocking {
             opacity: 0;
-            transform: scale(1.06);
-            filter: blur(12px);
+            transform: scale3d(1.04, 1.04, 1);
             pointer-events: none;
         }
         #lockScreen .glass-card {
-            background: linear-gradient(145deg, rgba(255, 248, 244, 0.085), rgba(255, 238, 244, 0.03)) !important;
+            background: linear-gradient(145deg, rgba(255, 248, 244, 0.09), rgba(255, 238, 244, 0.035)) !important;
             border: 1px solid rgba(229, 184, 105, 0.28) !important;
-            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65) !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
             color: #fcf6f0 !important;
         }
 
+        /* Fast 60fps cards — removed heavy backdrop-filter blur during scrolling */
         .glass-card {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             box-shadow: var(--card-shadow);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.35s ease,
-                        border-color 0.35s ease,
-                        background 0.4s ease;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            contain: layout style paint;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.2s ease;
         }
 
         .memory-card:hover {
-            transform: translateY(-6px);
+            transform: translate3d(0, -4px, 0);
             border-color: var(--accent);
-            box-shadow: 0 26px 56px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--accent-soft);
         }
 
         .accent-btn {
             background: linear-gradient(135deg, var(--accent), var(--accent-hover));
             color: var(--accent-text);
-            box-shadow: 0 8px 22px var(--accent-glow);
-            transition: all 0.25s ease;
+            box-shadow: 0 6px 18px var(--accent-glow);
+            transition: transform 0.16s ease, opacity 0.16s ease;
+            transform: translate3d(0, 0, 0);
         }
 
         .accent-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 28px var(--accent-glow);
-            filter: brightness(1.04);
+            transform: translate3d(0, -1px, 0);
+            opacity: 0.96;
         }
         .accent-btn:active {
-            transform: translateY(0);
+            transform: translate3d(0, 0, 0) scale(0.97);
         }
 
         .accent-soft-btn {
             background: var(--accent-soft);
             color: var(--accent);
             border: 1px solid var(--card-border);
-            transition: all 0.25s ease;
+            transition: background-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
         }
 
         .accent-soft-btn:hover {
             background: var(--accent);
             color: var(--accent-text);
-            box-shadow: 0 6px 18px var(--accent-glow);
         }
 
         .custom-input {
             background: var(--input-bg);
             border: 1px solid var(--card-border);
             color: var(--text-primary);
-            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
         }
 
         .custom-input:focus {
             outline: none;
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-soft);
+            box-shadow: 0 0 0 2px var(--accent-soft);
         }
 
         .custom-input::placeholder {
             color: var(--text-secondary);
-            opacity: 0.7;
+            opacity: 0.72;
         }
 
         .author-filter-btn {
             color: var(--text-secondary);
+            transition: background-color 0.18s ease, color 0.18s ease;
         }
         .author-filter-btn.active {
             background: var(--accent);
             color: var(--accent-text);
-            box-shadow: 0 4px 12px var(--accent-glow);
         }
 
         .keypad-btn {
-            background: rgba(255, 255, 255, 0.055);
+            background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.1);
             color: #f8fafc;
-            transition: all 0.18s ease;
+            transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+            transform: translate3d(0, 0, 0);
         }
         .keypad-btn:hover {
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.13);
             border-color: rgba(229, 184, 105, 0.55);
-            transform: scale(1.05);
         }
         .keypad-btn:active {
-            transform: scale(0.94);
+            transform: scale3d(0.94, 0.94, 1);
         }
 
         .pin-dot {
@@ -256,46 +254,44 @@
             height: 14px;
             border-radius: 9999px;
             border: 2px solid rgba(255, 255, 255, 0.35);
-            transition: all 0.2s ease;
+            transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
         }
         .pin-dot.filled {
             background: #e5b869;
             border-color: #e5b869;
-            box-shadow: 0 0 14px rgba(229, 184, 105, 0.75);
-            transform: scale(1.18);
+            box-shadow: 0 0 10px rgba(229, 184, 105, 0.65);
+            transform: scale3d(1.16, 1.16, 1);
         }
 
         @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            20%, 60% { transform: translate3d(-8px, 0, 0); }
+            40%, 80% { transform: translate3d(8px, 0, 0); }
         }
         .animate-shake {
-            animation: shake 0.4s ease-in-out;
+            animation: shake 0.35s ease-in-out;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translate3d(0, 10px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         .fade-in {
-            animation: fadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         @keyframes unlockGlideIn {
             0% {
                 opacity: 0;
-                transform: translateY(22px) scale(0.985);
-                filter: blur(8px);
+                transform: translate3d(0, 14px, 0) scale3d(0.99, 0.99, 1);
             }
             100% {
                 opacity: 1;
-                transform: translateY(0) scale(1);
-                filter: blur(0);
+                transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
             }
         }
         .unlock-glide-in {
-            animation: unlockGlideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: unlockGlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         ::-webkit-scrollbar-track {
@@ -328,57 +324,53 @@
             border: 1px solid var(--card-border);
             background: var(--input-bg);
             color: var(--text-secondary);
-            transition: all 0.25s ease;
+            transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+            transform: translate3d(0, 0, 0);
         }
         .mood-pill:hover {
             border-color: var(--accent);
             color: var(--text-primary);
-            transform: translateY(-2px);
         }
         .mood-pill.active {
             background: linear-gradient(135deg, var(--accent), var(--accent-hover));
             color: var(--accent-text);
             border-color: transparent;
-            box-shadow: 0 6px 18px var(--accent-glow);
         }
 
         @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-4px); }
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -3px, 0); }
         }
         .animate-float-slow {
             animation: floatSlow 4s ease-in-out infinite;
+            will-change: transform;
         }
 
         @keyframes floatHeartUp {
             0% {
                 opacity: 1;
-                transform: translate(-50%, 0) scale(0.8) rotate(0deg);
+                transform: translate3d(-50%, 0, 0) scale(0.85) rotate(0deg);
             }
-            50% {
+            60% {
                 opacity: 0.9;
-                transform: translate(calc(-50% + var(--drift, 0px)), -55vh) scale(1.25) rotate(var(--rot, 15deg));
+                transform: translate3d(calc(-50% + var(--drift, 0px)), -50vh, 0) scale(1.2) rotate(var(--rot, 15deg));
             }
             100% {
                 opacity: 0;
-                transform: translate(calc(-50% + var(--drift, 0px) * 1.5), -95vh) scale(0.6) rotate(var(--rot, -15deg));
+                transform: translate3d(calc(-50% + var(--drift, 0px) * 1.4), -90vh, 0) scale(0.65) rotate(var(--rot, -15deg));
             }
         }
         .floating-heart {
             position: fixed;
-            bottom: 12vh;
+            bottom: 10vh;
             pointer-events: none;
             z-index: 9999;
-            animation: floatHeartUp 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            filter: drop-shadow(0 4px 12px rgba(235, 110, 140, 0.45));
+            will-change: transform, opacity;
+            animation: floatHeartUp 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
-            50% { box-shadow: 0 0 22px 4px var(--accent-glow); }
-        }
         .pulse-glow {
-            animation: pulseGlow 2.8s ease-in-out infinite;
+            box-shadow: 0 0 14px 2px var(--accent-glow);
         }
     </style>
 </head>
@@ -433,7 +425,7 @@
     <!-- ======================== MAIN APP ======================== -->
     <div id="mainApp" class="hidden min-h-screen pb-20">
         <!-- Header -->
-        <header class="sticky top-0 z-30 border-b border-[var(--card-border)] backdrop-blur-xl"
+        <header class="sticky top-0 z-30 border-b border-[var(--card-border)]"
                 style="background: var(--header-bg);">
             <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
                 <!-- Brand & Counter -->
@@ -467,7 +459,7 @@
                         <span id="syncStatusText" class="hidden sm:inline">Cloud Ready</span>
                     </button>
 
-                    <button onclick="openMemoryModal()" class="accent-btn flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium shadow-md">
+                    <button type="button" onclick="openMemoryModal()" class="accent-btn flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium shadow-md">
                         <i class="ph-bold ph-plus"></i>
                         <span class="hidden sm:inline">Add Memory</span>
                     </button>
@@ -478,7 +470,7 @@
                         <i class="ph ph-gear-six text-lg"></i>
                     </button>
 
-                    <button onclick="lockApp()" title="Lock Diary"
+                    <button type="button" onclick="lockApp()" title="Lock Diary"
                             class="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--card-border)] transition hover:border-[var(--accent)]"
                             style="background: var(--card-bg); color: var(--text-primary);">
                         <i class="ph ph-lock-simple text-lg"></i>
@@ -691,7 +683,7 @@
                     </div>
                     <h3 class="text-xl font-semibold">No memories found</h3>
                     <p class="mt-1 text-sm" style="color: var(--text-secondary);">Try adjusting your filters or capture a brand new moment.</p>
-                    <button onclick="openMemoryModal()" class="accent-btn mt-5 rounded-full px-6 py-2.5 text-sm font-medium">
+                    <button type="button" onclick="openMemoryModal()" class="accent-btn mt-5 rounded-full px-6 py-2.5 text-sm font-medium">
                         Add First Memory
                     </button>
                 </div>
@@ -776,7 +768,7 @@
                         </div>
                     </div>
 
-                    <!-- Live Notifications Control -->
+                    <!-- Live Notifications Control (Native Capacitor + Web Fallback) -->
                     <div class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--card-border)] p-4" style="background: var(--input-bg);">
                         <div class="flex items-center gap-3">
                             <div class="flex h-10 w-10 items-center justify-center rounded-xl" style="background: var(--accent-soft); color: var(--accent);">
@@ -785,7 +777,7 @@
                             <div>
                                 <h3 class="text-sm font-bold">Mood &amp; Hug Alerts</h3>
                                 <p id="notifStatusDesc" class="text-xs" style="color: var(--text-secondary);">
-                                    Get a push alert when a mood changes or a hug arrives.
+                                    Get a native alert when a mood changes or a hug arrives.
                                 </p>
                             </div>
                         </div>
@@ -799,7 +791,7 @@
     </div>
 
     <!-- Floating Toast Notification -->
-    <div id="liveToast" class="fixed bottom-5 right-5 z-[80] hidden max-w-xs items-center gap-3 rounded-2xl border border-[var(--card-border)] px-4 py-3 shadow-2xl backdrop-blur-xl fade-in"
+    <div id="liveToast" class="fixed bottom-5 right-5 z-[80] hidden max-w-xs items-center gap-3 rounded-2xl border border-[var(--card-border)] px-4 py-3 shadow-2xl fade-in"
          style="background: var(--header-bg); color: var(--text-primary);">
         <span id="liveToastEmoji" class="text-xl">💕</span>
         <div class="min-w-0 flex-1">
@@ -808,10 +800,85 @@
         </div>
     </div>
 
+    <!-- ======================== ADD / EDIT MEMORY MODAL ======================== -->
+    <div id="memoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4" onclick="closeMemoryModal()">
+        <div class="glass-card relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl p-6 fade-in" onclick="event.stopPropagation()">
+            <div class="mb-5 flex items-center justify-between">
+                <h2 id="modalTitle" class="text-xl font-bold">Capture a Memory</h2>
+                <button type="button" onclick="closeMemoryModal()" class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border)] transition hover:opacity-80">
+                    <i class="ph ph-x text-sm"></i>
+                </button>
+            </div>
+
+            <form id="memoryForm" onsubmit="saveMemory(event)" class="space-y-4">
+                <input type="hidden" id="editMemoryId">
+
+                <div>
+                    <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Title</label>
+                    <input id="memTitle" type="text" required placeholder="e.g. Late night coffee walk" class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div>
+                        <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Date</label>
+                        <input id="memDate" type="date" required class="custom-input w-full rounded-2xl px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Tag</label>
+                        <select id="memTag" class="custom-input w-full rounded-2xl px-3.5 py-2.5 text-sm">
+                            <option value="Date Night">Date Night</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Laughs">Laughs</option>
+                            <option value="Milestone">Milestone</option>
+                            <option value="Cozy">Cozy</option>
+                            <option value="Random">Random</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Author</label>
+                        <select id="memAuthor" class="custom-input w-full rounded-2xl px-3.5 py-2.5 text-sm">
+                            <option value="Him">Him</option>
+                            <option value="Her">Her</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Story / Note</label>
+                    <textarea id="memNote" rows="4" required placeholder="Write down what made this moment special..." class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm"></textarea>
+                </div>
+
+                <div>
+                    <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Photo (Optional)</label>
+                    <label class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--card-border)] p-4 text-center transition hover:border-[var(--accent)]" style="background: var(--input-bg);">
+                        <input id="photoInput" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                        <div id="photoPlaceholder" class="flex flex-col items-center gap-1.5 py-2">
+                            <i class="ph ph-image text-2xl" style="color: var(--accent);"></i>
+                            <span class="text-xs font-medium">Tap to upload a photo</span>
+                        </div>
+                        <div id="photoPreviewWrapper" class="relative hidden w-full">
+                            <img id="photoPreview" src="" alt="Preview" class="max-h-56 w-full rounded-xl object-contain">
+                            <button type="button" onclick="removeSelectedPhoto(event)" class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white">
+                                <i class="ph ph-x text-xs"></i>
+                            </button>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeMemoryModal()" class="flex-1 rounded-full border border-[var(--card-border)] py-2.5 text-sm font-medium">Cancel</button>
+                    <button id="saveMemoryBtn" type="submit" class="accent-btn flex flex-1 items-center justify-center gap-2 rounded-full py-2.5 text-sm font-medium">
+                        <span>Save Memory</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ======================== LIGHTBOX MODAL ======================== -->
-    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md" onclick="closeLightbox()">
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4" onclick="closeLightbox()">
         <div class="glass-card relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl p-4 sm:p-6 fade-in" onclick="event.stopPropagation()">
-            <button onclick="closeLightbox()" class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition hover:bg-black/80">
+            <button type="button" onclick="closeLightbox()" class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black/80">
                 <i class="ph ph-x text-xl"></i>
             </button>
 
@@ -830,10 +897,10 @@
                         <p id="lightboxNote" class="mt-5 whitespace-pre-line text-sm leading-relaxed" style="color: var(--text-primary);"></p>
                     </div>
                     <div class="mt-6 flex items-center gap-2 border-t border-[var(--card-border)] pt-4">
-                        <button id="lightboxEditBtn" class="accent-soft-btn flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-medium">
+                        <button type="button" id="lightboxEditBtn" class="accent-soft-btn flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-medium">
                             <i class="ph ph-pencil-simple"></i> Edit
                         </button>
-                        <button id="lightboxDeleteBtn" class="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 py-2 text-xs font-medium text-rose-400 transition hover:bg-rose-500 hover:text-white">
+                        <button type="button" id="lightboxDeleteBtn" class="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 py-2 text-xs font-medium text-rose-400 transition hover:bg-rose-500 hover:text-white">
                             <i class="ph ph-trash"></i> Delete
                         </button>
                     </div>
@@ -842,27 +909,44 @@
         </div>
     </div>
 
-    <!-- ======================== DELETE CONFIRMATION MODAL ======================== -->
-    <div id="deleteModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-        <div class="glass-card w-full max-w-sm rounded-3xl p-6 text-center fade-in">
+    <!-- ======================== DELETE MEMORY CONFIRMATION MODAL ======================== -->
+    <div id="deleteModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 p-4" onclick="closeDeleteModal()">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-6 text-center fade-in" onclick="event.stopPropagation()">
             <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-400">
                 <i class="ph ph-trash text-2xl"></i>
             </div>
             <h3 class="text-lg font-bold">Delete this memory?</h3>
             <p class="mt-1 text-sm" style="color: var(--text-secondary);">This cannot be undone.</p>
             <div class="mt-6 flex gap-3">
-                <button onclick="closeDeleteModal()" class="flex-1 rounded-full border border-[var(--card-border)] py-2.5 text-sm font-medium">Cancel</button>
-                <button id="confirmDeleteBtn" onclick="confirmDeleteMemory()" class="flex-1 rounded-full bg-rose-500 py-2.5 text-sm font-medium text-white transition hover:bg-rose-600 disabled:opacity-60">Delete</button>
+                <button type="button" onclick="closeDeleteModal()" class="flex-1 rounded-full border border-[var(--card-border)] py-2.5 text-sm font-medium">Cancel</button>
+                <button type="button" id="confirmDeleteBtn" onclick="confirmDeleteMemory()" class="flex-1 rounded-full bg-rose-500 py-2.5 text-sm font-medium text-white transition hover:bg-rose-600 disabled:opacity-60">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== DELETE STATUS CONFIRMATION MODAL ======================== -->
+    <div id="deleteMoodModal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/75 p-4" onclick="closeDeleteMoodModal()">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-6 text-center fade-in" onclick="event.stopPropagation()">
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-400">
+                <i class="ph ph-warning-circle text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-bold">Are you sure?</h3>
+            <p id="deleteMoodModalText" class="mt-1 text-sm" style="color: var(--text-secondary);">
+                Do you really want to delete this status?
+            </p>
+            <div class="mt-6 flex gap-3">
+                <button type="button" onclick="closeDeleteMoodModal()" class="flex-1 rounded-full border border-[var(--card-border)] py-2.5 text-sm font-medium">Cancel</button>
+                <button type="button" id="confirmDeleteMoodBtn" onclick="confirmDeleteMoodStatus()" class="flex-1 rounded-full bg-rose-500 py-2.5 text-sm font-medium text-white transition hover:bg-rose-600">Yes, Delete</button>
             </div>
         </div>
     </div>
 
     <!-- ======================== EDIT RELATIONSHIP START DATE MODAL ======================== -->
-    <div id="dateModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-        <div class="glass-card w-full max-w-sm rounded-3xl p-6 fade-in">
+    <div id="dateModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 p-4" onclick="closeDateModal()">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-6 fade-in" onclick="event.stopPropagation()">
             <div class="mb-4 flex items-center justify-between">
                 <h3 class="text-lg font-bold">Our First Meet Date</h3>
-                <button onclick="closeDateModal()" class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border)] transition hover:opacity-80">
+                <button type="button" onclick="closeDateModal()" class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border)] transition hover:opacity-80">
                     <i class="ph ph-x text-sm"></i>
                 </button>
             </div>
@@ -880,11 +964,11 @@
     </div>
 
     <!-- ======================== NEXT VISIT MODAL ======================== -->
-    <div id="nextVisitModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-        <div class="glass-card w-full max-w-sm rounded-3xl p-6 fade-in">
+    <div id="nextVisitModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 p-4" onclick="closeNextVisitModal()">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-6 fade-in" onclick="event.stopPropagation()">
             <div class="mb-4 flex items-center justify-between">
                 <h3 class="text-lg font-bold">Next Visit Date</h3>
-                <button onclick="closeNextVisitModal()" class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border)] transition hover:opacity-80">
+                <button type="button" onclick="closeNextVisitModal()" class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border)] transition hover:opacity-80">
                     <i class="ph ph-x text-sm"></i>
                 </button>
             </div>
@@ -903,7 +987,7 @@
 
     <!-- ======================== JAVASCRIPT ======================== -->
     <script>
-        // Replace with your deployed Google Apps Script Web App URL
+        // Google Apps Script Web App URL
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzrTUQEA48K9O8cV37fnrBMLoFZ8khO2rg-q28dRt5qFeB15sOcmSmGwlI21BQFx--m/exec';
 
         const PASSCODES = {
@@ -948,6 +1032,7 @@
         let pendingPhoto = null;
         let uploadedPhotoBase64 = '';
         let pendingDeleteId = null;
+        let pendingDeleteMoodIndex = null;
         let lastKnownSettings = null;
         let livePollInterval = null;
         let toastTimer = null;
@@ -968,39 +1053,90 @@
             document.addEventListener('keydown', handleKeydown);
         });
 
-        // ======================== LIVE PUSH & TOAST NOTIFICATIONS ========================
-        function updateNotificationButtonUI() {
+        // ======================== NATIVE CAPACITOR + WEB NOTIFICATIONS ========================
+        function getNativeLocalNotifications() {
+            if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
+                return window.Capacitor.Plugins?.LocalNotifications || null;
+            }
+            return null;
+        }
+
+        async function updateNotificationButtonUI() {
             const btn = document.getElementById('enableNotifBtn');
             const desc = document.getElementById('notifStatusDesc');
             if (!btn || !desc) return;
+
+            const nativeNotif = getNativeLocalNotifications();
+            if (nativeNotif) {
+                try {
+                    const perm = await nativeNotif.checkPermissions();
+                    if (perm.display === 'granted') {
+                        btn.textContent = 'Alerts Active ✓';
+                        btn.disabled = false;
+                        desc.textContent = 'Native Android alerts active for moods & hugs.';
+                    } else if (perm.display === 'denied') {
+                        btn.textContent = 'Blocked in Settings';
+                        btn.disabled = false;
+                        desc.textContent = 'Enable notifications for this app in Android Settings.';
+                    } else {
+                        btn.textContent = 'Enable Alerts';
+                        btn.disabled = false;
+                        desc.textContent = 'Tap to allow native Android mood & hug alerts.';
+                    }
+                    return;
+                } catch (e) {
+                    console.warn('Capacitor permission check error:', e);
+                }
+            }
+
             if (!('Notification' in window)) {
-                btn.textContent = 'Not Supported';
-                btn.disabled = true;
-                desc.textContent = 'In-app toast alerts will still appear while open.';
+                btn.textContent = 'In-App Only';
+                btn.disabled = false;
+                desc.textContent = 'In-app toast alerts will appear while the app is open.';
                 return;
             }
             if (Notification.permission === 'granted') {
                 btn.textContent = 'Alerts Active ✓';
+                btn.disabled = false;
                 desc.textContent = 'Checking every 30s for new moods & hugs.';
             } else if (Notification.permission === 'denied') {
                 btn.textContent = 'Blocked in Browser';
+                btn.disabled = false;
                 desc.textContent = 'Allow notifications in site settings to enable push alerts.';
             } else {
                 btn.textContent = 'Enable Alerts';
-                desc.textContent = 'Get a push alert when a mood changes or a hug arrives.';
+                btn.disabled = false;
+                desc.textContent = 'Get an alert when a mood changes or a hug arrives.';
             }
         }
 
         async function toggleNotifications() {
+            const nativeNotif = getNativeLocalNotifications();
+            if (nativeNotif) {
+                try {
+                    const perm = await nativeNotif.requestPermissions();
+                    await updateNotificationButtonUI();
+                    if (perm.display === 'granted') {
+                        triggerPushNotification('🔔', 'Alerts Enabled', 'Native Android alerts are now turned on!');
+                    } else {
+                        showToast('⚠️', 'Permission Needed', 'Please allow notifications in Android App Settings.');
+                    }
+                } catch (e) {
+                    console.warn('Native notification request error:', e);
+                    showToast('⚠️', 'Alert Error', 'Could not enable native notifications.');
+                }
+                return;
+            }
+
             if (!('Notification' in window)) {
-                showToast('🔔', 'In-App Alerts Only', 'Your browser does not support push notifications.');
+                showToast('🔔', 'In-App Alerts Only', 'Install the updated APK with @capacitor/local-notifications for native alerts.');
                 return;
             }
             if (Notification.permission === 'default') {
                 const perm = await Notification.requestPermission();
                 updateNotificationButtonUI();
                 if (perm === 'granted') {
-                    showToast('🔔', 'Alerts Enabled', 'You will be notified when a mood changes or a hug arrives!');
+                    triggerPushNotification('🔔', 'Alerts Enabled', 'You will be notified when a mood changes or a hug arrives!');
                 }
             } else if (Notification.permission === 'granted') {
                 showToast('✨', 'Already Active', 'Mood & hug notifications are turned on.');
@@ -1009,11 +1145,32 @@
             }
         }
 
-        function triggerPushNotification(emoji, title, body) {
+        async function triggerPushNotification(emoji, title, body) {
             showToast(emoji, title, body);
+
+            const nativeNotif = getNativeLocalNotifications();
+            if (nativeNotif) {
+                try {
+                    const perm = await nativeNotif.checkPermissions();
+                    if (perm.display === 'granted') {
+                        await nativeNotif.schedule({
+                            notifications: [{
+                                id: Math.floor(Date.now() % 2147483647),
+                                title: `${emoji} ${title}`,
+                                body: body || '',
+                                schedule: { at: new Date(Date.now() + 250) }
+                            }]
+                        });
+                    }
+                } catch (e) {
+                    console.warn('Native schedule error:', e);
+                }
+                return;
+            }
+
             if ('Notification' in window && Notification.permission === 'granted') {
                 try {
-                    new Notification(`${emoji} ${title}`, { body, icon: '' });
+                    new Notification(`${emoji} ${title}`, { body });
                 } catch (e) {
                     console.warn('Notification error:', e);
                 }
@@ -1032,7 +1189,7 @@
             toastTimer = setTimeout(() => {
                 toast.classList.add('hidden');
                 toast.classList.remove('flex');
-            }, 4500);
+            }, 4200);
         }
 
         function checkSettingsForAlerts(newSettings) {
@@ -1115,7 +1272,7 @@
             }
         }
 
-        // ======================== CUSTOM MOOD OPTIONS (ADD / REMOVE + DB SYNC) ========================
+        // ======================== CUSTOM MOOD OPTIONS (ADD / REMOVE + CONFIRM POPUP) ========================
         function loadMoodOptions() {
             try {
                 const raw = localStorage.getItem(MOOD_OPTIONS_KEY);
@@ -1213,7 +1370,7 @@
                         <span class="text-lg">${escapeHtml(opt.emoji || '✨')}</span>
                         <span class="truncate text-sm font-medium">${escapeHtml(opt.text)}</span>
                     </div>
-                    <button type="button" onclick="removeCustomMoodStatus(${idx})" title="Remove status"
+                    <button type="button" onclick="promptDeleteMoodStatus(${idx})" title="Remove status"
                             class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--card-border)] text-rose-400 transition hover:bg-rose-500/15">
                         <i class="ph ph-trash text-xs"></i>
                     </button>
@@ -1254,8 +1411,32 @@
             await syncMoodOptionsToDb();
         }
 
-        async function removeCustomMoodStatus(index) {
+        function promptDeleteMoodStatus(index) {
             if (index < 0 || index >= moodOptions.length) return;
+            pendingDeleteMoodIndex = index;
+            const item = moodOptions[index];
+            const textEl = document.getElementById('deleteMoodModalText');
+            if (textEl) {
+                textEl.textContent = `Do you really want to delete "${item.emoji || '✨'} ${item.text}"?`;
+            }
+            const modal = document.getElementById('deleteMoodModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteMoodModal() {
+            pendingDeleteMoodIndex = null;
+            const modal = document.getElementById('deleteMoodModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function confirmDeleteMoodStatus() {
+            if (pendingDeleteMoodIndex === null) return;
+            const index = pendingDeleteMoodIndex;
+            closeDeleteMoodModal();
+            if (index < 0 || index >= moodOptions.length) return;
+
             moodOptions.splice(index, 1);
             setMoodFeedback('Removed status & syncing...');
             renderMoodButtons();
@@ -1421,18 +1602,26 @@
 
         function spawnHeartBurst() {
             const symbols = ['❤️', '💕', '💖', '💗', '✨'];
-            for (let i = 0; i < 14; i++) {
-                const el = document.createElement('span');
-                el.className = 'floating-heart';
-                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-                el.style.left = `${20 + Math.random() * 60}vw`;
-                el.style.fontSize = `${18 + Math.random() * 20}px`;
-                el.style.setProperty('--drift', `${(Math.random() - 0.5) * 140}px`);
-                el.style.setProperty('--rot', `${(Math.random() - 0.5) * 50}deg`);
-                el.style.animationDelay = `${Math.random() * 0.28}s`;
-                document.body.appendChild(el);
-                setTimeout(() => el.remove(), 3000);
-            }
+            requestAnimationFrame(() => {
+                const frag = document.createDocumentFragment();
+                const created = [];
+                for (let i = 0; i < 10; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'floating-heart';
+                    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    el.style.left = `${20 + Math.random() * 60}vw`;
+                    el.style.fontSize = `${18 + Math.random() * 16}px`;
+                    el.style.setProperty('--drift', `${(Math.random() - 0.5) * 120}px`);
+                    el.style.setProperty('--rot', `${(Math.random() - 0.5) * 40}deg`);
+                    el.style.animationDelay = `${Math.random() * 0.22}s`;
+                    frag.appendChild(el);
+                    created.push(el);
+                }
+                document.body.appendChild(frag);
+                setTimeout(() => {
+                    created.forEach(el => el.remove());
+                }, 2500);
+            });
         }
 
         function renderDailyWhisper() {
@@ -1801,7 +1990,7 @@
             document.getElementById('lockError').style.opacity = '0';
 
             if (currentPin.length === 6) {
-                setTimeout(verifyPin, 120);
+                setTimeout(verifyPin, 100);
             }
         }
 
@@ -1852,15 +2041,14 @@
                     renderOnThisDay();
                     renderMemories();
                     loadMemoriesFromCloud();
-                }, 220);
+                }, 140);
 
                 setTimeout(() => {
                     lockEl.classList.add('hidden');
                     lockEl.classList.remove('unlocking');
                     lockEl.style.opacity = '';
                     lockEl.style.transform = '';
-                    lockEl.style.filter = '';
-                }, 700);
+                }, 420);
             } else {
                 const dotsContainer = document.getElementById('pinDotsContainer');
                 const errorEl = document.getElementById('lockError');
@@ -1870,7 +2058,7 @@
                     dotsContainer.classList.remove('animate-shake');
                     currentPin = '';
                     updatePinDots();
-                }, 450);
+                }, 380);
             }
         }
 
@@ -1895,8 +2083,7 @@
             const lockEl = document.getElementById('lockScreen');
             lockEl.classList.remove('hidden', 'unlocking');
             lockEl.style.opacity = '1';
-            lockEl.style.transform = 'scale(1)';
-            lockEl.style.filter = 'blur(0)';
+            lockEl.style.transform = 'scale3d(1, 1, 1)';
         }
 
         // ======================== DATE & RENDER HELPERS ========================
@@ -2020,7 +2207,7 @@
                     ? `${diffYears} ${diffYears === 1 ? 'year' : 'years'} ago`
                     : 'Today';
                 const thumb = m.image
-                    ? `<img src="${m.image}" alt="${escapeHtml(m.title)}" class="h-14 w-14 shrink-0 rounded-xl object-cover" onerror="this.style.display='none'">`
+                    ? `<img src="${escapeHtml(getPrimaryPhotoUrl(m.image))}" data-photo-raw="${escapeHtml(m.image)}" data-photo-retry="0" alt="${escapeHtml(m.title)}" decoding="async" class="h-14 w-14 shrink-0 rounded-xl object-cover" onerror="handleMemoryImageError(this, true)">`
                     : `<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl" style="background: var(--accent-soft); color: var(--accent);"><i class="ph-fill ph-heart text-xl"></i></div>`;
 
                 return `
@@ -2077,9 +2264,9 @@
 
                 const imgHtml = m.image
                     ? `<div class="overflow-hidden cursor-pointer" onclick="openLightbox('${m.id}')">
-                           <img src="${m.image}" alt="${escapeHtml(m.title)}" loading="lazy"
-                                class="w-full object-cover transition duration-500 hover:scale-105"
-                                onerror="this.style.display='none'">
+                           <img src="${escapeHtml(getPrimaryPhotoUrl(m.image))}" data-photo-raw="${escapeHtml(m.image)}" data-photo-retry="0" alt="${escapeHtml(m.title)}" loading="lazy" decoding="async"
+                                class="w-full object-cover"
+                                onerror="handleMemoryImageError(this, false)">
                        </div>`
                     : '';
 
@@ -2108,12 +2295,12 @@
                         </p>
 
                         <div class="mt-5 flex items-center justify-end gap-2 border-t border-[var(--card-border)] pt-3">
-                            <button onclick="openEditModal('${m.id}')" title="Edit"
+                            <button type="button" onclick="openEditModal('${m.id}')" title="Edit"
                                     class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border)] transition hover:border-[var(--accent)]"
                                     style="color: var(--text-secondary);">
                                 <i class="ph ph-pencil-simple text-sm"></i>
                             </button>
-                            <button onclick="promptDeleteMemory('${m.id}')" title="Delete"
+                            <button type="button" onclick="promptDeleteMemory('${m.id}')" title="Delete"
                                     class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border)] text-rose-400 transition hover:bg-rose-500/15">
                                 <i class="ph ph-trash text-sm"></i>
                             </button>
@@ -2150,7 +2337,10 @@
         }
 
         function showPhotoPreview(src) {
-            document.getElementById('photoPreview').src = src;
+            const imgEl = document.getElementById('photoPreview');
+            imgEl.dataset.photoRaw = src || '';
+            imgEl.dataset.photoRetry = '0';
+            imgEl.src = getPrimaryPhotoUrl(src);
             document.getElementById('photoPreviewWrapper').classList.remove('hidden');
             document.getElementById('photoPlaceholder').classList.add('hidden');
         }
@@ -2160,8 +2350,88 @@
             uploadedPhotoBase64 = '';
             pendingPhoto = null;
             document.getElementById('photoInput').value = '';
+            const previewEl = document.getElementById('photoPreview');
+            previewEl.src = '';
+            previewEl.dataset.photoRaw = '';
+            previewEl.dataset.photoRetry = '0';
             document.getElementById('photoPreviewWrapper').classList.add('hidden');
             document.getElementById('photoPlaceholder').classList.remove('hidden');
+        }
+
+        // ======================== PHOTO URL RESOLVER & FALLBACKS ========================
+        function extractDriveFileId(rawUrl) {
+            if (!rawUrl) return '';
+            const s = String(rawUrl).trim();
+            if (!s) return '';
+            if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) return s;
+
+            const patterns = [
+                /\/d\/([a-zA-Z0-9_-]{20,})/,
+                /[?&]id=([a-zA-Z0-9_-]{20,})/,
+                /\/file\/d\/([a-zA-Z0-9_-]{20,})/,
+                /\/uc\?.*id=([a-zA-Z0-9_-]{20,})/
+            ];
+
+            for (const re of patterns) {
+                const match = s.match(re);
+                if (match && match[1]) return match[1];
+            }
+            return '';
+        }
+
+        function getPhotoCandidates(rawUrl) {
+            if (!rawUrl) return [];
+            const trimmed = String(rawUrl).trim();
+            if (!trimmed) return [];
+
+            if (trimmed.startsWith('data:image/') || trimmed.startsWith('blob:') || trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+                const driveId = extractDriveFileId(trimmed);
+                if (!driveId) return [trimmed];
+
+                return [
+                    `https://lh3.googleusercontent.com/d/${driveId}=w1200`,
+                    `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200`,
+                    `https://drive.google.com/uc?export=view&id=${driveId}`,
+                    trimmed
+                ].filter((v, idx, arr) => arr.indexOf(v) === idx);
+            }
+
+            const driveId = extractDriveFileId(trimmed);
+            if (driveId) {
+                return [
+                    `https://lh3.googleusercontent.com/d/${driveId}=w1200`,
+                    `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200`,
+                    `https://drive.google.com/uc?export=view&id=${driveId}`
+                ];
+            }
+
+            return [trimmed];
+        }
+
+        function getPrimaryPhotoUrl(rawUrl) {
+            const candidates = getPhotoCandidates(rawUrl);
+            return candidates[0] || '';
+        }
+
+        function handleMemoryImageError(imgEl, isThumbnail) {
+            if (!imgEl) return;
+            const rawUrl = imgEl.dataset.photoRaw || imgEl.getAttribute('src') || '';
+            const currentRetry = Number(imgEl.dataset.photoRetry || '0');
+            const candidates = getPhotoCandidates(rawUrl);
+            const nextIndex = currentRetry + 1;
+
+            if (nextIndex < candidates.length) {
+                imgEl.dataset.photoRetry = String(nextIndex);
+                imgEl.src = candidates[nextIndex];
+                return;
+            }
+
+            if (isThumbnail) {
+                imgEl.style.display = 'none';
+            } else {
+                const container = imgEl.closest('.overflow-hidden');
+                if (container) container.style.display = 'none';
+            }
         }
 
         // ======================== ADD / EDIT / DELETE (CLOUD SYNCED) ========================
@@ -2312,10 +2582,18 @@
             if (!mem) return;
 
             const imgContainer = document.getElementById('lightboxImgContainer');
+            const lightboxImg = document.getElementById('lightboxImg');
             if (mem.image) {
-                document.getElementById('lightboxImg').src = mem.image;
+                lightboxImg.style.display = '';
+                lightboxImg.dataset.photoRaw = mem.image;
+                lightboxImg.dataset.photoRetry = '0';
+                lightboxImg.src = getPrimaryPhotoUrl(mem.image);
+                lightboxImg.onerror = function () {
+                    handleMemoryImageError(this, false);
+                };
                 imgContainer.classList.remove('hidden');
             } else {
+                lightboxImg.src = '';
                 imgContainer.classList.add('hidden');
             }
 
